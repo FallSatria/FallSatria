@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="./assets/shield/hero.svg" alt="S.H.I.E.L.D. Tactical Dossier: Naufal Satria Pradana (@FallSatria)" width="900" />
+  <img src="./assets/shield/hero.svg?v=2" alt="S.H.I.E.L.D. Tactical Dossier: Naufal Satria Pradana (@FallSatria)" width="900" />
 </p>
 
 <p align="center">
-  <img src="./assets/shield/directives.svg" alt="Active Directives: Multi-Unit Profile covering AI and Machine Learning, Core Algorithms and Logic, Backend and Deployment, and Analytics and Prototyping" width="900" />
+  <img src="./assets/shield/directives.svg?v=2" alt="Active Directives: Multi-Unit Profile covering AI and Machine Learning, Core Algorithms and Logic, Backend and Deployment, and Analytics and Prototyping" width="900" />
 </p>
 
 <p align="center">
-  <img src="./assets/shield/arsenal-header.svg" alt="Equipment Loadout: Tech Arsenal (16 Modules)" width="900" />
+  <img src="./assets/shield/arsenal-header.svg?v=2" alt="Equipment Loadout: Tech Arsenal (16 Modules)" width="900" />
 </p>
 
 <div align="center">
@@ -50,5 +50,6 @@
 </div>
 
 <p align="center">
-  <img src="./assets/shield/activity.svg" alt="Field Activity Log: 52 by 7 static prototype contribution heatmap" width="900" />
+  <img src="./assets/shield/activity.svg?v=2" alt="Field Activity Log: 52 by 7 static prototype contribution heatmap" width="900" />
 </p>
+
