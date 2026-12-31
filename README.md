@@ -1,16 +1,15 @@
-## Hi there 👋
+<p align="center">
+  <img src="./assets/shield/hero.svg" alt="S.H.I.E.L.D. Dossier: Naufal Satria Pradana (@FallSatria)" width="880" />
+</p>
 
-<!--
-**FallSatria/FallSatria** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+  <img src="./assets/shield/directives.svg" alt="Active Directives: AI and Machine Learning, Core Algorithms and Logic, Backend and Deployment, Analytics and Prototyping" width="880" />
+</p>
 
-Here are some ideas to get you started:
+<p align="center">
+  <img src="./assets/shield/arsenal.svg" alt="Equipment Loadout: Python, C++, Go, SQL, Pandas, Scikit-learn, Jupyter, Streamlit, FastAPI, Flask, MySQL, Docker, Git, Linux / WSL, VS Code" width="880" />
+</p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center">
+  <img src="./assets/shield/activity.svg" alt="Field Activity Log: 52 by 7 static prototype contribution heatmap" width="880" />
+</p>

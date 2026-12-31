@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 176" width="880" height="176" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">S.H.I.E.L.D. Dossier: Naufal Satria Pradana (@FallSatria)</title>
+  <desc id="hero-desc">Informatics Undergraduate and Aspiring AI/ML Engineer. Active focus: Machine Learning, Backend Systems and Clean Architecture.</desc>
+
+  <defs>
+    <linearGradient id="hero-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#181E27"/>
+      <stop offset="58%" stop-color="#161B22"/>
+      <stop offset="100%" stop-color="#12171E"/>
+    </linearGradient>
+    <linearGradient id="hero-rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="14%" stop-color="#3B82F6" stop-opacity="0.75"/>
+      <stop offset="28%" stop-color="#30363D"/>
+      <stop offset="100%" stop-color="#30363D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Primary Focal Surface -->
+  <rect x="0.5" y="0.5" width="879" height="175" rx="8" fill="url(#hero-bg)" stroke="#30363D" stroke-width="1"/>
+
+  <!-- Dossier Corner Registration Marks -->
+  <path d="M 11 19 L 11 11 L 19 11" fill="none" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.85"/>
+  <path d="M 861 11 L 869 11 L 869 19" fill="none" stroke="#30363D" stroke-width="1"/>
+  <path d="M 11 157 L 11 165 L 19 165" fill="none" stroke="#30363D" stroke-width="1"/>
+  <path d="M 861 165 L 869 165 L 869 157" fill="none" stroke="#30363D" stroke-width="1"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <!-- Top Metadata Strip -->
+    <text x="28" y="31" font-size="11" font-weight="600" letter-spacing="1.1">
+      <tspan fill="#E6EDF3">S.H.I.E.L.D. </tspan><tspan fill="#3B82F6">//</tspan><tspan fill="#94A3B8"> DOSSIER</tspan>
+    </text>
+    <text x="852" y="31" text-anchor="end" font-size="11" letter-spacing="0.6">
+      <tspan fill="#94A3B8">LOC: </tspan><tspan fill="#E6EDF3" font-weight="600">ID-SBY</tspan><tspan fill="#94A3B8">&#160;&#160;|&#160;&#160;CLEARANCE: </tspan><tspan fill="#E6EDF3" font-weight="600">LVL-07</tspan>
+    </text>
+
+    <!-- Classification Divider -->
+    <line x1="28" y1="45" x2="852" y2="45" stroke="url(#hero-rule)" stroke-width="1"/>
+
+    <!-- Primary Identity -->
+    <text x="28" y="86" font-size="22" font-weight="700" letter-spacing="0.3">
+      <tspan fill="#E6EDF3">NAUFAL SATRIA PRADANA </tspan><tspan fill="#3B82F6">//</tspan><tspan fill="#94A3B8" font-weight="500"> @FallSatria</tspan>
+    </text>
+    <text x="28" y="112" font-size="13.5" font-weight="400" fill="#94A3B8">
+      Informatics Undergraduate &#8226; Aspiring AI/ML Engineer
+    </text>
+
+    <!-- Active Focus Rail -->
+    <line x1="28" y1="132" x2="852" y2="132" stroke="#262D36" stroke-width="1"/>
+    <rect x="28" y="149.5" width="7" height="7" rx="3.5" fill="#3B82F6"/>
+    <text x="43" y="157" font-size="11.5" letter-spacing="0.2">
+      <tspan fill="#3B82F6" font-weight="600">ACTIVE_FOCUS:</tspan><tspan fill="#E6EDF3"> Machine Learning, Backend Systems &amp; Clean Architecture</tspan>
+    </text>
+  </g>
+</svg>

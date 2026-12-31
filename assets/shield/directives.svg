@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 246" width="880" height="246" role="img" aria-labelledby="dir-title dir-desc">
+  <title id="dir-title">Active Directives: Focus Areas</title>
+  <desc id="dir-desc">Four engineering directives: ULTRON_DIRECTIVE for AI and Machine Learning, DOOM_PROTOCOL for Core Algorithms and Logic, STARK_SYSTEMS for Backend and Deployment, and SHURI_LAB for Analytics and Prototyping.</desc>
+
+  <!-- Flat Dossier Card -->
+  <rect x="0.5" y="0.5" width="879" height="245" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+
+  <!-- Internal Matrix Dividers -->
+  <line x1="1" y1="42" x2="879" y2="42" stroke="#30363D" stroke-width="1"/>
+  <line x1="440" y1="42" x2="440" y2="245" stroke="#262D36" stroke-width="1"/>
+  <line x1="1" y1="144" x2="879" y2="144" stroke="#262D36" stroke-width="1"/>
+  <path d="M 436 144 L 444 144 M 440 140 L 440 148" fill="none" stroke="#30363D" stroke-width="1"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <!-- Section Header -->
+    <text x="28" y="26" font-size="11" font-weight="600" letter-spacing="1.2" fill="#94A3B8">
+      ACTIVE DIRECTIVES
+    </text>
+
+    <!-- Quadrant 1: ULTRON_DIRECTIVE -->
+    <g transform="translate(28, 68)">
+      <text x="0" y="0" font-size="10.5" font-weight="600" letter-spacing="0.6">
+        <tspan fill="#3B82F6">[</tspan><tspan fill="#94A3B8">ULTRON_DIRECTIVE</tspan><tspan fill="#3B82F6">]</tspan>
+      </text>
+      <text x="0" y="21" font-size="13.5" font-weight="600" fill="#E6EDF3">
+        AI &amp; Machine Learning
+      </text>
+      <text x="0" y="41" font-size="11.5" fill="#94A3B8">
+        Model training, data pipelines &amp;
+      </text>
+      <text x="0" y="58" font-size="11.5" fill="#94A3B8">
+        intelligent automation.
+      </text>
+    </g>
+
+    <!-- Quadrant 2: DOOM_PROTOCOL -->
+    <g transform="translate(468, 68)">
+      <text x="0" y="0" font-size="10.5" font-weight="600" letter-spacing="0.6">
+        <tspan fill="#3B82F6">[</tspan><tspan fill="#94A3B8">DOOM_PROTOCOL</tspan><tspan fill="#3B82F6">]</tspan>
+      </text>
+      <text x="0" y="21" font-size="13.5" font-weight="600" fill="#E6EDF3">
+        Core Algorithms &amp; Logic
+      </text>
+      <text x="0" y="41" font-size="11.5" fill="#94A3B8">
+        Data structures, C++/Go systems &amp;
+      </text>
+      <text x="0" y="58" font-size="11.5" fill="#94A3B8">
+        complexity optimization.
+      </text>
+    </g>
+
+    <!-- Quadrant 3: STARK_SYSTEMS -->
+    <g transform="translate(28, 170)">
+      <text x="0" y="0" font-size="10.5" font-weight="600" letter-spacing="0.6">
+        <tspan fill="#3B82F6">[</tspan><tspan fill="#94A3B8">STARK_SYSTEMS</tspan><tspan fill="#3B82F6">]</tspan>
+      </text>
+      <text x="0" y="21" font-size="13.5" font-weight="600" fill="#E6EDF3">
+        Backend &amp; Deployment
+      </text>
+      <text x="0" y="41" font-size="11.5" fill="#94A3B8">
+        API architecture, relational
+      </text>
+      <text x="0" y="58" font-size="11.5" fill="#94A3B8">
+        databases &amp; containerization.
+      </text>
+    </g>
+
+    <!-- Quadrant 4: SHURI_LAB -->
+    <g transform="translate(468, 170)">
+      <text x="0" y="0" font-size="10.5" font-weight="600" letter-spacing="0.6">
+        <tspan fill="#3B82F6">[</tspan><tspan fill="#94A3B8">SHURI_LAB</tspan><tspan fill="#3B82F6">]</tspan>
+      </text>
+      <text x="0" y="21" font-size="13.5" font-weight="600" fill="#E6EDF3">
+        Analytics &amp; Prototyping
+      </text>
+      <text x="0" y="41" font-size="11.5" fill="#94A3B8">
+        Exploratory data analysis,
+      </text>
+      <text x="0" y="58" font-size="11.5" fill="#94A3B8">
+        interactive apps &amp; rapid testing.
+      </text>
+    </g>
+  </g>
+</svg>
