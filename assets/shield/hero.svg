@@ -1,55 +1,191 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 176" width="880" height="176" role="img" aria-labelledby="hero-title hero-desc">
-  <title id="hero-title">S.H.I.E.L.D. Dossier: Naufal Satria Pradana (@FallSatria)</title>
-  <desc id="hero-desc">Informatics Undergraduate and Aspiring AI/ML Engineer. Active focus: Machine Learning, Backend Systems and Clean Architecture.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 216" width="900" height="216" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">S.H.I.E.L.D. Tactical Dossier: Naufal Satria Pradana (@FallSatria)</title>
+  <desc id="hero-desc">Asymmetric tactical dossier banner for Naufal Satria Pradana, Informatics Undergraduate and Aspiring AI/ML Engineer, with S.H.I.E.L.D. telemetry viewport.</desc>
+
+  <style>
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.7; }
+      70% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes spin-cw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spin-ccw {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes telemetry-breathe {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.75; }
+    }
+    .status-pulse {
+      animation: pulse-ring 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    }
+    .radar-sweep {
+      animation: spin-cw 9s linear infinite;
+    }
+    .azimuth-ring {
+      animation: spin-ccw 34s linear infinite;
+    }
+    .telemetry-ring {
+      animation: telemetry-breathe 3.4s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .status-pulse, .radar-sweep, .azimuth-ring, .telemetry-ring {
+        animation: none;
+      }
+      .status-pulse { opacity: 0; }
+      .telemetry-ring { opacity: 0.45; }
+    }
+  </style>
 
   <defs>
-    <linearGradient id="hero-bg" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="hero-surface" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#181E27"/>
-      <stop offset="58%" stop-color="#161B22"/>
-      <stop offset="100%" stop-color="#12171E"/>
+      <stop offset="55%" stop-color="#161B22"/>
+      <stop offset="100%" stop-color="#131820"/>
     </linearGradient>
-    <linearGradient id="hero-rule" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="top-accent" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#3B82F6"/>
-      <stop offset="14%" stop-color="#3B82F6" stop-opacity="0.75"/>
-      <stop offset="28%" stop-color="#30363D"/>
+      <stop offset="35%" stop-color="#60A5FA" stop-opacity="0.7"/>
+      <stop offset="75%" stop-color="#3B82F6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="left-rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="18%" stop-color="#3B82F6" stop-opacity="0.65"/>
+      <stop offset="36%" stop-color="#30363D"/>
       <stop offset="100%" stop-color="#30363D"/>
     </linearGradient>
+    <pattern id="tactical-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.85" fill="#8B949E" fill-opacity="0.06"/>
+    </pattern>
+    <clipPath id="hero-clip">
+      <rect x="1" y="1" width="898" height="214" rx="9.5"/>
+    </clipPath>
   </defs>
 
-  <!-- Primary Focal Surface -->
-  <rect x="0.5" y="0.5" width="879" height="175" rx="8" fill="url(#hero-bg)" stroke="#30363D" stroke-width="1"/>
+  <!-- Primary Surface & Subtle Dot-Grid Texture -->
+  <rect x="0.5" y="0.5" width="899" height="215" rx="10" fill="url(#hero-surface)"/>
+  <rect x="1" y="1" width="898" height="214" fill="url(#tactical-dots)" clip-path="url(#hero-clip)"/>
+  <!-- Thin Top Slate-Blue Highlight Bar -->
+  <rect x="1" y="0.5" width="898" height="2" fill="url(#top-accent)" clip-path="url(#hero-clip)"/>
+  <rect x="0.5" y="0.5" width="899" height="215" rx="10" fill="none" stroke="#30363D" stroke-width="1"/>
 
-  <!-- Dossier Corner Registration Marks -->
-  <path d="M 11 19 L 11 11 L 19 11" fill="none" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.85"/>
-  <path d="M 861 11 L 869 11 L 869 19" fill="none" stroke="#30363D" stroke-width="1"/>
-  <path d="M 11 157 L 11 165 L 19 165" fill="none" stroke="#30363D" stroke-width="1"/>
-  <path d="M 861 165 L 869 165 L 869 157" fill="none" stroke="#30363D" stroke-width="1"/>
+  <!-- Corner Registration Reticles -->
+  <path d="M 10 20 L 10 10 L 20 10" fill="none" stroke="#3B82F6" stroke-width="1.2" stroke-opacity="0.85"/>
+  <path d="M 880 10 L 890 10 L 890 20" fill="none" stroke="#30363D" stroke-width="1.2"/>
+  <path d="M 10 196 L 10 206 L 20 206" fill="none" stroke="#30363D" stroke-width="1.2"/>
+  <path d="M 880 206 L 890 206 L 890 196" fill="none" stroke="#3B82F6" stroke-width="1.2" stroke-opacity="0.65"/>
 
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
-    <!-- Top Metadata Strip -->
-    <text x="28" y="31" font-size="11" font-weight="600" letter-spacing="1.1">
-      <tspan fill="#E6EDF3">S.H.I.E.L.D. </tspan><tspan fill="#3B82F6">//</tspan><tspan fill="#94A3B8"> DOSSIER</tspan>
-    </text>
-    <text x="852" y="31" text-anchor="end" font-size="11" letter-spacing="0.6">
-      <tspan fill="#94A3B8">LOC: </tspan><tspan fill="#E6EDF3" font-weight="600">ID-SBY</tspan><tspan fill="#94A3B8">&#160;&#160;|&#160;&#160;CLEARANCE: </tspan><tspan fill="#E6EDF3" font-weight="600">LVL-07</tspan>
+    <!-- ==================== LEFT COLUMN (~58% width) ==================== -->
+    <!-- Top Tag + Clearance Pill -->
+    <text x="28" y="38" font-size="11" font-weight="600" letter-spacing="1.1">
+      <tspan fill="#E6EDF3">S.H.I.E.L.D. </tspan><tspan fill="#3B82F6">//</tspan><tspan fill="#8B949E"> DOSSIER</tspan>
     </text>
 
-    <!-- Classification Divider -->
-    <line x1="28" y1="45" x2="852" y2="45" stroke="url(#hero-rule)" stroke-width="1"/>
-
-    <!-- Primary Identity -->
-    <text x="28" y="86" font-size="22" font-weight="700" letter-spacing="0.3">
-      <tspan fill="#E6EDF3">NAUFAL SATRIA PRADANA </tspan><tspan fill="#3B82F6">//</tspan><tspan fill="#94A3B8" font-weight="500"> @FallSatria</tspan>
+    <rect x="220" y="23" width="146" height="22" rx="4" fill="#0D1117" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="293" y="37.5" text-anchor="middle" font-size="10" letter-spacing="0.6">
+      <tspan fill="#8B949E">CLEARANCE: </tspan><tspan fill="#60A5FA" font-weight="600">LVL-07</tspan>
     </text>
-    <text x="28" y="112" font-size="13.5" font-weight="400" fill="#94A3B8">
+
+    <!-- Header Divider -->
+    <line x1="28" y1="56" x2="522" y2="56" stroke="url(#left-rule)" stroke-width="1"/>
+
+    <!-- Main Identity Title + Handle -->
+    <text x="28" y="96" letter-spacing="0.3">
+      <tspan font-size="22" font-weight="700" fill="#E6EDF3">NAUFAL SATRIA PRADANA</tspan><tspan font-size="14" font-weight="600" fill="#3B82F6"> // </tspan><tspan font-size="14" font-weight="500" fill="#8B949E">@FallSatria</tspan>
+    </text>
+
+    <!-- Subtitle -->
+    <text x="28" y="123" font-size="13" font-weight="400" fill="#8B949E">
       Informatics Undergraduate &#8226; Aspiring AI/ML Engineer
     </text>
 
-    <!-- Active Focus Rail -->
-    <line x1="28" y1="132" x2="852" y2="132" stroke="#262D36" stroke-width="1"/>
-    <rect x="28" y="149.5" width="7" height="7" rx="3.5" fill="#3B82F6"/>
-    <text x="43" y="157" font-size="11.5" letter-spacing="0.2">
-      <tspan fill="#3B82F6" font-weight="600">ACTIVE_FOCUS:</tspan><tspan fill="#E6EDF3"> Machine Learning, Backend Systems &amp; Clean Architecture</tspan>
+    <!-- Active Focus Status Pill -->
+    <rect x="28" y="148" width="496" height="36" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(43, 166)">
+      <circle class="status-pulse" cx="0" cy="0" r="3.5" fill="none" stroke="#60A5FA" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="3.2" fill="#3B82F6"/>
+    </g>
+    <text x="55" y="170" font-size="10.8" letter-spacing="0.15">
+      <tspan fill="#60A5FA" font-weight="600">ACTIVE_FOCUS:</tspan><tspan fill="#E6EDF3"> Machine Learning, Backend Systems &amp; Clean Architecture</tspan>
     </text>
+
+    <!-- ==================== RIGHT COLUMN (~42% width) ==================== -->
+    <!-- Tactical Telemetry Viewport Frame -->
+    <rect x="548" y="20" width="328" height="176" rx="6" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <path d="M 554 20 L 870 20 A 6 6 0 0 1 876 26 L 876 44 L 548 44 L 548 26 A 6 6 0 0 1 554 20 Z" fill="#1C2128"/>
+    <line x1="548" y1="44" x2="876" y2="44" stroke="#30363D" stroke-width="1"/>
+    <rect x="548" y="20" width="328" height="176" rx="6" fill="none" stroke="#30363D" stroke-width="1"/>
+
+    <!-- Viewport Top Bar -->
+    <text x="560" y="35.5" font-size="9.5" font-weight="600" letter-spacing="1" fill="#8B949E">
+      TACTICAL_VIEW
+    </text>
+    <text x="864" y="35.5" text-anchor="end" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#60A5FA">
+      SIG: NOMINAL
+    </text>
+
+    <!-- Left Telemetry Graphic: Wireframe Reticle + Minimalist Shield/Eagle Crest -->
+    <g transform="translate(624, 120)">
+      <!-- Subtle Crosshair Axis -->
+      <line x1="-58" y1="0" x2="-46" y2="0" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.55"/>
+      <line x1="46" y1="0" x2="58" y2="0" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.55"/>
+      <line x1="0" y1="-58" x2="0" y2="-46" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.55"/>
+      <line x1="0" y1="46" x2="0" y2="58" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.55"/>
+
+      <!-- Rotating Dashed Azimuth Ring -->
+      <g class="azimuth-ring">
+        <circle cx="0" cy="0" r="48" fill="none" stroke="#30363D" stroke-width="1" stroke-dasharray="4 4"/>
+      </g>
+
+      <!-- Middle Calibrated Ring & Smooth Radar Sweep Arc -->
+      <circle cx="0" cy="0" r="37" fill="none" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.32"/>
+      <g class="radar-sweep">
+        <circle cx="0" cy="0" r="37" fill="none" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="36 196"/>
+      </g>
+
+      <!-- Breathing Inner Telemetry Ring -->
+      <circle class="telemetry-ring" cx="0" cy="0" r="27" fill="none" stroke="#3B82F6" stroke-width="0.9"/>
+
+      <!-- Minimalist Geometric S.H.I.E.L.D. Crest (Angular Shield + Wing Chevrons) -->
+      <polygon points="0,-19 16,-11 14,7 0,18 -14,7 -16,-11" fill="#161B22" stroke="#60A5FA" stroke-width="1.2"/>
+      <path d="M -11 -5 L -4 -1 L 0 -6 L 4 -1 L 11 -5 M -9 1 L -3 4 L 0 0 L 3 4 L 9 1" fill="none" stroke="#E6EDF3" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+      <polygon points="0,5 3,8.5 0,12 -3,8.5" fill="#3B82F6"/>
+    </g>
+
+    <!-- Internal Vertical Hairline -->
+    <line x1="698" y1="54" x2="698" y2="186" stroke="#21262D" stroke-width="1"/>
+
+    <!-- Right Telemetry Readouts -->
+    <g font-size="10" letter-spacing="0.5">
+      <text x="710" y="72" fill="#8B949E">LOC:</text>
+      <text x="864" y="72" text-anchor="end" font-weight="600" fill="#E6EDF3">ID-SBY</text>
+      <line x1="710" y1="80" x2="864" y2="80" stroke="#1C2128" stroke-width="1"/>
+
+      <text x="710" y="98" fill="#8B949E">SECTOR:</text>
+      <text x="864" y="98" text-anchor="end" font-weight="600" fill="#E6EDF3">07</text>
+      <line x1="710" y1="106" x2="864" y2="106" stroke="#1C2128" stroke-width="1"/>
+
+      <text x="710" y="124" fill="#8B949E">UPLINK:</text>
+      <text x="864" y="124" text-anchor="end" font-weight="600" fill="#60A5FA">ACTIVE</text>
+      <line x1="710" y1="132" x2="864" y2="132" stroke="#1C2128" stroke-width="1"/>
+
+      <text x="710" y="150" fill="#8B949E">SIGNAL:</text>
+      <!-- Calibrated Horizontal Signal Bars -->
+      <rect x="772" y="142" width="14" height="6" rx="1.5" fill="#1E3A5F"/>
+      <rect x="790" y="142" width="18" height="6" rx="1.5" fill="#2563EB"/>
+      <rect x="812" y="142" width="24" height="6" rx="1.5" fill="#3B82F6"/>
+      <rect x="840" y="142" width="24" height="6" rx="1.5" fill="#60A5FA"/>
+
+      <!-- Micro Coordinate Bar -->
+      <text x="710" y="177" font-size="9" fill="#8B949E" letter-spacing="0.8">7.25S 112.75E</text>
+      <rect x="832" y="171" width="32" height="4" rx="1" fill="#1C2128"/>
+      <rect x="832" y="171" width="20" height="4" rx="1" fill="#3B82F6"/>
+    </g>
   </g>
 </svg>
