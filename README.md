@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/stark/hero.svg?v=3" alt="J.A.R.V.I.S. Greetings: Naufal Satria Pradana (@FallSatria)" width="900" />
+  <img src="./assets/stark/hero.svg?v=4" alt="J.A.R.V.I.S. Concentric HUD: Naufal Satria Pradana (@FallSatria)" width="900" />
 </p>
 
 <p align="center">

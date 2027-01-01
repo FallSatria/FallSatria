@@ -1,8 +1,9 @@
-"""Generate Baked Animated 3D J.A.R.V.I.S. Wireframe Sphere SVG for assets/stark/hero.svg.
+"""Generate Live Animated J.A.R.V.I.S. Concentric HUD Banner for assets/stark/hero.svg.
 
-Uses Python standard library only (math, os). Produces a pure GitHub-compatible SVG
-with SMIL <animate> and inline CSS @keyframes (zero <script>, zero <foreignObject>,
-zero external fonts, zero heavy blur filters).
+Uses Python standard library only (math, os). Produces a lightweight (< 60 KB),
+60 FPS CSS-animated pure SVG compatible with GitHub README <img> tags (zero <script>,
+zero <foreignObject>, zero external fonts). Every rotating layer uses the cross-browser
+anti-bug pattern: <g transform="translate(cx, cy)"><g class="spin-...">...</g></g>.
 """
 
 import math
@@ -12,17 +13,8 @@ import os
 # ==================== CONFIGURATION ====================
 WIDTH = 900
 HEIGHT = 240
-
-# Large dramatic 3D J.A.R.V.I.S. sphere positioned right-center
-CX = 675.0
-CY = 122.0
-SPHERE_RADIUS = 110.0  # Projected silhouette radius ~112.4px (within 105-118px)
-CAMERA_DIST = 540.0
-TILT_X_DEG = 20.0  # 18-22 deg tilt around X-axis
-
-# Smooth 360-degree loop configuration (36-48 keyframes, 18s cycle)
-NUM_FRAMES = 40  # 41 keyframe samples (9 deg/step, frame 0 repeated at end for seamless wrap)
-DURATION_SEC = "18s"
+CX = 685.0
+CY = 120.0
 
 OUTPUT_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -32,46 +24,14 @@ OUTPUT_PATH = os.path.join(
 )
 
 
-# ==================== 3D MATH HELPERS ====================
-def normalize(v):
-    x, y, z = v
-    length = math.sqrt(x * x + y * y + z * z)
-    return (x / length, y / length, z / length)
+# ==================== POLAR GEOMETRY HELPERS ====================
+def polar(r, deg):
+    """Convert polar (radius, degrees clockwise from +X) to local Cartesian (x, y)."""
+    rad = math.radians(deg)
+    return r * math.cos(rad), r * math.sin(rad)
 
 
-def dist3(a, b):
-    return math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2)
-
-
-def rot_x(v, rad):
-    x, y, z = v
-    c, s = math.cos(rad), math.sin(rad)
-    return (x, y * c - z * s, y * s + z * c)
-
-
-def rot_y(v, rad):
-    x, y, z = v
-    c, s = math.cos(rad), math.sin(rad)
-    return (x * c + z * s, y, -x * s + z * c)
-
-
-def rot_z(v, rad):
-    x, y, z = v
-    c, s = math.cos(rad), math.sin(rad)
-    return (x * c - y * s, x * s + y * c, z)
-
-
-def project(v, radius=SPHERE_RADIUS):
-    """True 3D perspective projection onto SVG 2D viewport."""
-    x, y, z = v[0] * radius, v[1] * radius, v[2] * radius
-    persp = CAMERA_DIST / (CAMERA_DIST - z)
-    u = CX + x * persp
-    w = CY - y * persp
-    return u, w, v[2], persp
-
-
-def fmt1(val):
-    """Format number rounded to 1 decimal place cleanly for compact SVG output."""
+def f1(val):
     s = f"{val:.1f}"
     if s == "-0.0":
         return "0"
@@ -80,317 +40,287 @@ def fmt1(val):
     return s
 
 
-def fmt2_op(val):
-    """Compact opacity string (2 decimals, stripping redundant leading/trailing zeros)."""
-    v = max(0.0, min(1.0, val))
-    s = f"{v:.2f}"
-    if s.startswith("0."):
-        s = s[1:]
-    if "." in s and s.endswith("0"):
-        s = s[:-1]
-    return s
+def arc_d(r, a1, a2):
+    """SVG open arc path from angle a1 to a2 (clockwise) centered at (0, 0)."""
+    span = (a2 - a1) % 360.0
+    large = 1 if span > 180.0 else 0
+    x1, y1 = polar(r, a1)
+    x2, y2 = polar(r, a2)
+    return f"M{f1(x1)},{f1(y1)} A{f1(r)},{f1(r)} 0 {large},1 {f1(x2)},{f1(y2)}"
 
 
-def lerp_hex(c_back, c_front, t):
-    """Linear RGB color blend between two 6-digit hex colors."""
-    t = max(0.0, min(1.0, t))
-    r1, g1, b1 = int(c_back[1:3], 16), int(c_back[3:5], 16), int(c_back[5:7], 16)
-    r2, g2, b2 = int(c_front[1:3], 16), int(c_front[3:5], 16), int(c_front[5:7], 16)
-    r = round(r1 + (r2 - r1) * t)
-    g = round(g1 + (g2 - g1) * t)
-    b = round(b1 + (b2 - b1) * t)
-    return f"#{r:02x}{g:02x}{b:02x}"
+def annular_arc_d(r_in, r_out, a1, a2):
+    """Closed mechanical bracket ring segment between r_in and r_out from a1 to a2."""
+    span = (a2 - a1) % 360.0
+    large = 1 if span > 180.0 else 0
+    ox1, oy1 = polar(r_out, a1)
+    ox2, oy2 = polar(r_out, a2)
+    ix2, iy2 = polar(r_in, a2)
+    ix1, iy1 = polar(r_in, a1)
+    return (
+        f"M{f1(ox1)},{f1(oy1)} "
+        f"A{f1(r_out)},{f1(r_out)} 0 {large},1 {f1(ox2)},{f1(oy2)} "
+        f"L{f1(ix2)},{f1(iy2)} "
+        f"A{f1(r_in)},{f1(r_in)} 0 {large},0 {f1(ix1)},{f1(iy1)} Z"
+    )
 
 
-# ==================== GEODESIC ICOSPHERE BUILDER ====================
-def build_geodesic_icosphere():
-    """Build a subdivision-1 geodesic icosphere (42 vertices, 120 edges)."""
-    phi = (1.0 + math.sqrt(5.0)) / 2.0
-    raw_verts = [
-        (-1, phi, 0), (1, phi, 0), (-1, -phi, 0), (1, -phi, 0),
-        (0, -1, phi), (0, 1, phi), (0, -1, -phi), (0, 1, -phi),
-        (phi, 0, -1), (phi, 0, 1), (-phi, 0, -1), (-phi, 0, 1),
+def stepped_amber_scanner_d(r_main, r_indent, a_start, a_in1, a_in2, a_end):
+    """Thin amber scanner arc with an inward mechanical stepped notch along the left-inner rim."""
+    p0 = polar(r_main, a_start)
+    p1 = polar(r_main, a_in1)
+    p2 = polar(r_indent, a_in1 + 3.0)
+    p3 = polar(r_indent, a_in2 - 3.0)
+    p4 = polar(r_main, a_in2)
+    p5 = polar(r_main, a_end)
+    return (
+        f"M{f1(p0[0])},{f1(p0[1])} "
+        f"A{f1(r_main)},{f1(r_main)} 0 0,1 {f1(p1[0])},{f1(p1[1])} "
+        f"L{f1(p2[0])},{f1(p2[1])} "
+        f"A{f1(r_indent)},{f1(r_indent)} 0 0,1 {f1(p3[0])},{f1(p3[1])} "
+        f"L{f1(p4[0])},{f1(p4[1])} "
+        f"A{f1(r_main)},{f1(r_main)} 0 0,1 {f1(p5[0])},{f1(p5[1])}"
+    )
+
+
+# ==================== HUD LAYER BUILDERS ====================
+def build_layer1_outer_brackets():
+    """Layer 1: Outer Mechanical Brackets & Micro Notches (spin-cw-slow, 42s)."""
+    parts = []
+    # Connecting fine outer track rail
+    parts.append(
+        '        <circle cx="0" cy="0" r="95.5" fill="none" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.38" stroke-dasharray="28 14 10 14"/>'
+    )
+
+    # Asymmetric mechanical outer bracket segments (beveled solid strips)
+    brackets = [
+        (96.0, 100.0, -50, 46, "#38BDF8", "0.78"),
+        (96.5, 100.0, 102, 168, "#67E8F9", "0.72"),
+        (96.5, 99.5, 206, 276, "#38BDF8", "0.66"),
     ]
-    verts = [normalize(v) for v in raw_verts]
-    hub_count = len(verts)  # First 12 vertices are icosahedral hubs
+    for ri, ro, a1, a2, col, op in brackets:
+        parts.append(
+            f'        <path d="{annular_arc_d(ri, ro, a1, a2)}" fill="{col}" fill-opacity="{op}"/>'
+        )
 
-    # Derive exact 20 triangular faces mathematically from unit edge length
-    edge_len = 2.0 / math.sqrt(1.0 + phi * phi)
-    tol = 0.05
-    faces = []
-    n0 = len(verts)
-    for i in range(n0):
-        for j in range(i + 1, n0):
-            if abs(dist3(verts[i], verts[j]) - edge_len) < tol:
-                for k in range(j + 1, n0):
-                    if (
-                        abs(dist3(verts[i], verts[k]) - edge_len) < tol
-                        and abs(dist3(verts[j], verts[k]) - edge_len) < tol
-                    ):
-                        faces.append((i, j, k))
-    assert len(faces) == 20, f"Expected 20 icosahedron faces, got {len(faces)}"
+    # Crisp outer highlight rim along primary brackets
+    for a1, a2 in [(-50, 46), (102, 168), (206, 276)]:
+        parts.append(
+            f'        <path d="{arc_d(100.6, a1, a2)}" fill="none" stroke="#67E8F9" stroke-width="1" stroke-opacity="0.88"/>'
+        )
 
-    # Subdivide each triangle once onto the unit sphere
-    midpoint_cache = {}
+    # Row of micro mechanical notches (gerigi mikro) along the outer right rim (-44 deg to +44 deg)
+    notches = []
+    for deg in range(-44, 45, 4):
+        x1, y1 = polar(100.0, deg)
+        x2, y2 = polar(104.2 if deg % 12 == 0 else 103.2, deg)
+        notches.append(
+            f'          <line x1="{f1(x1)}" y1="{f1(y1)}" x2="{f1(x2)}" y2="{f1(y2)}"/>'
+        )
+    # Secondary short caliper notch cluster on opposing lower-left bracket
+    for deg in range(126, 163, 4):
+        x1, y1 = polar(100.0, deg)
+        x2, y2 = polar(103.2, deg)
+        notches.append(
+            f'          <line x1="{f1(x1)}" y1="{f1(y1)}" x2="{f1(x2)}" y2="{f1(y2)}"/>'
+        )
+    parts.append('        <g stroke="#67E8F9" stroke-width="1.35" stroke-opacity="0.85">')
+    parts.extend(notches)
+    parts.append("        </g>")
 
-    def get_midpoint(a, b):
-        key = (a, b) if a < b else (b, a)
-        if key in midpoint_cache:
-            return midpoint_cache[key]
-        va, vb = verts[a], verts[b]
-        mid = normalize(((va[0] + vb[0]) * 0.5, (va[1] + vb[1]) * 0.5, (va[2] + vb[2]) * 0.5))
-        idx = len(verts)
-        verts.append(mid)
-        midpoint_cache[key] = idx
-        return idx
+    # 3 subtle inward caliper ticks
+    for deg in (0, 135, 242):
+        x1, y1 = polar(96.0, deg)
+        x2, y2 = polar(92.2, deg)
+        parts.append(
+            f'        <line x1="{f1(x1)}" y1="{f1(y1)}" x2="{f1(x2)}" y2="{f1(y2)}" stroke="#67E8F9" stroke-width="1.4" stroke-opacity="0.85"/>'
+        )
 
-    sub_faces = []
-    for a, b, c in faces:
-        ab = get_midpoint(a, b)
-        bc = get_midpoint(b, c)
-        ca = get_midpoint(c, a)
-        sub_faces.extend([(a, ab, ca), (b, bc, ab), (c, ca, bc), (ab, bc, ca)])
-
-    edge_set = set()
-    for a, b, c in sub_faces:
-        for u, v in ((a, b), (b, c), (c, a)):
-            edge_set.add((u, v) if u < v else (v, u))
-
-    edges = sorted(edge_set)
-    assert len(verts) == 42 and len(edges) == 120
-    return verts, edges, hub_count
+    return "\n".join(parts)
 
 
-# ==================== 3D ORBITAL RING BUILDER ====================
-def ring_point(phi_rad, tilt_x_rad, tilt_z_rad):
-    """Point on a 3D unit circle tilted in X and Z."""
-    v = (math.cos(phi_rad), 0.0, math.sin(phi_rad))
-    v = rot_x(v, tilt_x_rad)
-    v = rot_z(v, tilt_z_rad)
-    return v
-
-
-def build_static_ring_halves(radius, tilt_x_deg, tilt_z_deg, samples=72):
-    """Split a tilted 3D orbit ring into continuous back (z<=0) and front (z>=0) polylines."""
-    tx = math.radians(tilt_x_deg)
-    tz = math.radians(tilt_z_deg)
-    pts = []
-    for i in range(samples + 1):
-        phi = (2.0 * math.pi * i) / samples
-        v = ring_point(phi, tx, tz)
-        u, w, z, _ = project(v, radius=radius)
-        pts.append((u, w, z))
-
-    def collect_runs(want_front):
-        paths = []
-        run = []
-        for u, w, z in pts:
-            is_front = z >= 0.0
-            if is_front == want_front:
-                run.append((u, w))
-            else:
-                if len(run) >= 2:
-                    paths.append(run)
-                run = []
-        if len(run) >= 2:
-            paths.append(run)
-        d_parts = []
-        for r in paths:
-            coords = [f"{fmt1(r[0][0])},{fmt1(r[0][1])}"] + [
-                f"L{fmt1(x)},{fmt1(y)}" for x, y in r[1:]
-            ]
-            d_parts.append("M" + "".join(coords))
-        return " ".join(d_parts)
-
-    return collect_runs(False), collect_runs(True)
-
-
-def build_animated_ring_dashes(
-    radius,
-    tilt_x_deg,
-    tilt_z_deg,
-    num_dashes,
-    dash_deg,
-    spin_dir,
-    op_back,
-    op_front,
-    dur,
-):
-    """Generate SMIL-animated 3D orbiting dash arcs with depth-driven opacity."""
-    tx = math.radians(tilt_x_deg)
-    tz = math.radians(tilt_z_deg)
-    dash_rad = math.radians(dash_deg)
-    elements = []
-
-    for j in range(num_dashes):
-        base_phi = (2.0 * math.pi * j) / num_dashes
-        d_frames = []
-        op_frames = []
-        for k in range(NUM_FRAMES + 1):
-            theta = (2.0 * math.pi * k) / NUM_FRAMES
-            phi0 = base_phi + spin_dir * theta
-            phi_mid = phi0 + dash_rad * 0.5
-            phi1 = phi0 + dash_rad
-
-            p0 = project(ring_point(phi0, tx, tz), radius=radius)
-            pm = project(ring_point(phi_mid, tx, tz), radius=radius)
-            p1 = project(ring_point(phi1, tx, tz), radius=radius)
-
-            d_frames.append(
-                f"M{fmt1(p0[0])},{fmt1(p0[1])}L{fmt1(pm[0])},{fmt1(pm[1])}L{fmt1(p1[0])},{fmt1(p1[1])}"
+def build_layer2_radial_dial():
+    """Layer 2: 72-Tick Precision Radial Degree Dial (spin-ccw-med, 28s)."""
+    major_lines = []
+    minor_lines = []
+    for i in range(72):
+        deg = i * 5
+        if deg % 15 == 0:
+            x1, y1 = polar(81.5, deg)
+            x2, y2 = polar(91.0, deg)
+            major_lines.append(
+                f'          <line x1="{f1(x1)}" y1="{f1(y1)}" x2="{f1(x2)}" y2="{f1(y2)}"/>'
             )
-            depth = max(0.0, min(1.0, (pm[2] + 1.0) * 0.5))
-            s = depth ** 1.4
-            op_frames.append(fmt2_op(op_back + (op_front - op_back) * s))
+        else:
+            x1, y1 = polar(84.5, deg)
+            x2, y2 = polar(89.8, deg)
+            minor_lines.append(
+                f'          <line x1="{f1(x1)}" y1="{f1(y1)}" x2="{f1(x2)}" y2="{f1(y2)}"/>'
+            )
 
-        d_vals = ";".join(d_frames)
-        op_vals = ";".join(op_frames)
-        elements.append(
-            f'<path d="{d_frames[0]}">'
-            f'<animate attributeName="d" values="{d_vals}" dur="{dur}" repeatCount="indefinite"/>'
-            f'<animate attributeName="stroke-opacity" values="{op_vals}" dur="{dur}" repeatCount="indefinite"/>'
-            f"</path>"
-        )
-    return "\n".join(elements)
-
-
-# ==================== MAIN SVG GENERATOR ====================
-def generate_hero_svg():
-    verts, edges, hub_count = build_geodesic_icosphere()
-    tilt_rad = math.radians(TILT_X_DEG)
-
-    # Precompute projected 3D vertices for every keyframe (0..NUM_FRAMES inclusive)
-    proj_frames = []
-    for k in range(NUM_FRAMES + 1):
-        theta = (2.0 * math.pi * k) / NUM_FRAMES
-        frame_pts = []
-        for v in verts:
-            vr = rot_y(v, theta)
-            vt = rot_x(vr, tilt_rad)
-            frame_pts.append(project(vt, radius=SPHERE_RADIUS))
-        proj_frames.append(frame_pts)
-
-    # Build 120 geodesic wireframe edges with true depth shading (opacity + color)
-    edge_elements = []
-    for a, b in edges:
-        d_frames = []
-        op_frames = []
-        col_frames = []
-        for k in range(NUM_FRAMES + 1):
-            pa = proj_frames[k][a]
-            pb = proj_frames[k][b]
-            d_frames.append(f"M{fmt1(pa[0])},{fmt1(pa[1])}L{fmt1(pb[0])},{fmt1(pb[1])}")
-            z_mid = (pa[2] + pb[2]) * 0.5
-            depth = max(0.0, min(1.0, (z_mid + 1.0) * 0.5))
-            s = depth ** 1.35
-            # Front: sharp & bright (0.55-0.83, #38BDF8); Back: muted (0.11-0.22, #0284C7)
-            op = 0.11 + 0.72 * s
-            op_frames.append(fmt2_op(op))
-            col_frames.append(lerp_hex("#0284C7", "#38BDF8", s))
-
-        edge_elements.append(
-            f'<path d="{d_frames[0]}" stroke="{col_frames[0]}" stroke-opacity="{op_frames[0]}">'
-            f'<animate attributeName="d" values="{";".join(d_frames)}" dur="{DURATION_SEC}" repeatCount="indefinite"/>'
-            f'<animate attributeName="stroke-opacity" values="{";".join(op_frames)}" dur="{DURATION_SEC}" repeatCount="indefinite"/>'
-            f'<animate attributeName="stroke" values="{";".join(col_frames)}" dur="{DURATION_SEC}" repeatCount="indefinite"/>'
-            f"</path>"
-        )
-
-    # Build glowing surface vertex nodes (select icosahedral hubs in J.A.R.V.I.S. Amber, rest Cyan)
-    amber_hubs = {0, 3, 5, 8, 10}  # 5 balanced icosahedral focal nodes across the globe
-    node_elements = []
-    for idx in range(len(verts)):
-        is_hub = idx < hub_count
-        is_amber = idx in amber_hubs
-        base_r = 2.4 if is_amber else (1.95 if is_hub else 1.25)
-        color = "#F59E0B" if is_amber else "#38BDF8"
-
-        cx_frames = []
-        cy_frames = []
-        r_frames = []
-        op_frames = []
-        for k in range(NUM_FRAMES + 1):
-            u, w, z, persp = proj_frames[k][idx]
-            depth = max(0.0, min(1.0, (z + 1.0) * 0.5))
-            s = depth ** 1.35
-            r_val = base_r * persp * (0.68 + 0.44 * s)
-            op_val = (0.14 + 0.80 * s) if is_hub else (0.10 + 0.66 * s)
-            cx_frames.append(fmt1(u))
-            cy_frames.append(fmt1(w))
-            r_frames.append(fmt1(r_val))
-            op_frames.append(fmt2_op(op_val))
-
-        r_anim = (
-            f'<animate attributeName="r" values="{";".join(r_frames)}" dur="{DURATION_SEC}" repeatCount="indefinite"/>'
-            if is_hub
-            else ""
-        )
-        r_init = r_frames[0] if is_hub else "1.3"
-        node_elements.append(
-            f'<circle cx="{cx_frames[0]}" cy="{cy_frames[0]}" r="{r_init}" fill="{color}" fill-opacity="{op_frames[0]}">'
-            f'<animate attributeName="cx" values="{";".join(cx_frames)}" dur="{DURATION_SEC}" repeatCount="indefinite"/>'
-            f'<animate attributeName="cy" values="{";".join(cy_frames)}" dur="{DURATION_SEC}" repeatCount="indefinite"/>'
-            f"{r_anim}"
-            f'<animate attributeName="fill-opacity" values="{";".join(op_frames)}" dur="{DURATION_SEC}" repeatCount="indefinite"/>'
-            f"</circle>"
-        )
-
-    # Build 2 counter-rotating tilted 3D orbital rings
-    # Ring 1: Cyan dashed ring (counter-rotating opposite to sphere)
-    ring1_back, ring1_front = build_static_ring_halves(130.0, 68.0, -18.0)
-    ring1_dashes = build_animated_ring_dashes(
-        radius=130.0,
-        tilt_x_deg=68.0,
-        tilt_z_deg=-18.0,
-        num_dashes=16,
-        dash_deg=11.5,
-        spin_dir=-1.0,
-        op_back=0.14,
-        op_front=0.76,
-        dur="22s",
-    )
-
-    # Ring 2: Very thin Amber/Cyan tilted orbital ring rotating in opposite direction to Ring 1
-    ring2_back, ring2_front = build_static_ring_halves(142.0, 74.0, 23.0)
-    ring2_dashes = build_animated_ring_dashes(
-        radius=142.0,
-        tilt_x_deg=74.0,
-        tilt_z_deg=23.0,
-        num_dashes=12,
-        dash_deg=9.0,
-        spin_dir=1.0,
-        op_back=0.12,
-        op_front=0.68,
-        dur="26s",
-    )
-
-    # Subtle ambient background micro star / data particles (deterministic, serene)
-    particles = [
-        (468, 34, 1.1, "#38BDF8", "twinkle-a"),
-        (518, 62, 0.9, "#94A3B8", "twinkle-b"),
-        (542, 198, 1.2, "#38BDF8", "twinkle-c"),
-        (492, 166, 0.85, "#F59E0B", "twinkle-b"),
-        (586, 26, 1.0, "#BAE6FD", "twinkle-a"),
-        (612, 214, 0.95, "#38BDF8", "twinkle-c"),
-        (748, 22, 1.1, "#F59E0B", "twinkle-b"),
-        (794, 48, 1.0, "#38BDF8", "twinkle-a"),
-        (838, 86, 1.25, "#BAE6FD", "twinkle-c"),
-        (864, 148, 0.95, "#38BDF8", "twinkle-b"),
-        (824, 196, 1.15, "#F59E0B", "twinkle-a"),
-        (772, 218, 0.9, "#94A3B8", "twinkle-c"),
-        (874, 42, 0.85, "#38BDF8", "twinkle-c"),
-        (444, 216, 0.9, "#38BDF8", "twinkle-a"),
+    parts = [
+        '        <circle cx="0" cy="0" r="80.8" fill="none" stroke="#38BDF8" stroke-width="0.65" stroke-opacity="0.34"/>',
+        '        <g stroke="#67E8F9" stroke-width="1.3" stroke-opacity="0.75">',
+        *major_lines,
+        "        </g>",
+        '        <g stroke="#38BDF8" stroke-width="0.85" stroke-opacity="0.48">',
+        *minor_lines,
+        "        </g>",
     ]
-    particle_svg = "\n".join(
-        f'    <circle class="{cls}" cx="{px}" cy="{py}" r="{pr}" fill="{col}"/>'
-        for px, py, pr, col, cls in particles
+    return "\n".join(parts)
+
+
+def build_layer3_luminous_core_ring():
+    """Layer 3: Luminous Cyan Core Ring with subtle feGaussianBlur (pulse-glow, 4.5s)."""
+    # Dark mechanical joint dividers cutting cleanly across the cyan energy band
+    joint_cuts = []
+    for deg in (25, 85, 145, 205, 265, 325):
+        x1, y1 = polar(68.0, deg)
+        x2, y2 = polar(78.0, deg)
+        joint_cuts.append(
+            f'          <line x1="{f1(x1)}" y1="{f1(y1)}" x2="{f1(x2)}" y2="{f1(y2)}"/>'
+        )
+
+    parts = [
+        '        <!-- Controlled Luminous Glow Layer (stdDeviation="2.5") -->',
+        '        <g filter="url(#cyan-core-glow)">',
+        '          <circle cx="0" cy="0" r="73" fill="none" stroke="#0EA5E9" stroke-width="7.2" stroke-opacity="0.56"/>',
+        f'          <path d="{arc_d(73.0, -62, 48)}" fill="none" stroke="#38BDF8" stroke-width="5.6" stroke-opacity="0.90"/>',
+        f'          <path d="{arc_d(73.0, 118, 212)}" fill="none" stroke="#38BDF8" stroke-width="5.2" stroke-opacity="0.84"/>',
+        "        </g>",
+        "        <!-- Crisp Unblurred Energy Band Definition & Specular Rims -->",
+        '        <circle cx="0" cy="0" r="73" fill="none" stroke="#0EA5E9" stroke-width="6.2" stroke-opacity="0.45"/>',
+        f'        <path d="{arc_d(73.0, -54, 34)}" fill="none" stroke="#67E8F9" stroke-width="2.6" stroke-opacity="0.82"/>',
+        f'        <path d="{arc_d(73.0, 132, 196)}" fill="none" stroke="#BAE6FD" stroke-width="2.2" stroke-opacity="0.72"/>',
+        f'        <path d="{arc_d(73.0, 250, 292)}" fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-opacity="0.65"/>',
+        '        <circle cx="0" cy="0" r="77.2" fill="none" stroke="#67E8F9" stroke-width="0.9" stroke-opacity="0.72"/>',
+        '        <circle cx="0" cy="0" r="68.8" fill="none" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.65"/>',
+        '        <g stroke="#111827" stroke-width="1.6" stroke-opacity="0.88">',
+        *joint_cuts,
+        "        </g>",
+    ]
+    return "\n".join(parts)
+
+
+def build_layer4_amber_scanner():
+    """Layer 4: Amber Scanner Arc with Left-Inner Indent & 5 Curved Dots (spin-cw-med, 18s)."""
+    # Left-inner stepped scanner arc (centered around 180 deg)
+    main_scanner = stepped_amber_scanner_d(
+        r_main=63.5,
+        r_indent=58.5,
+        a_start=128,
+        a_in1=166,
+        a_in2=196,
+        a_end=230,
     )
+    inner_trace = stepped_amber_scanner_d(
+        r_main=62.2,
+        r_indent=57.2,
+        a_start=140,
+        a_in1=166,
+        a_in2=196,
+        a_end=220,
+    )
+    # Subtle opposing amber accent arc
+    counter_arc = arc_d(63.8, -32, 26)
+
+    # 5 curved yellow-amber indicator dots along the upper-inner arc (244..296 deg)
+    dot_angles = [244, 257, 270, 283, 296]
+    dots = []
+    for deg in dot_angles:
+        dx, dy = polar(60.2, deg)
+        dots.append(
+            f'          <circle cx="{f1(dx)}" cy="{f1(dy)}" r="2.2" fill="#FACC15" stroke="#F59E0B" stroke-width="0.7"/>'
+        )
+    dot_rail = arc_d(60.2, 240, 300)
+
+    parts = [
+        f'        <path d="{main_scanner}" fill="none" stroke="#F59E0B" stroke-width="2.0" stroke-opacity="0.92" stroke-linecap="square"/>',
+        f'        <path d="{inner_trace}" fill="none" stroke="#FACC15" stroke-width="0.85" stroke-opacity="0.72"/>',
+        f'        <path d="{counter_arc}" fill="none" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.62" stroke-dasharray="14 5"/>',
+        f'        <path d="{dot_rail}" fill="none" stroke="#F59E0B" stroke-width="0.7" stroke-opacity="0.34"/>',
+        "        <g>",
+        *dots,
+        "        </g>",
+    ]
+    return "\n".join(parts)
+
+
+def build_layer5_inner_reticle():
+    """Layer 5: Inner Wireframe Reticle & Micro Dial (spin-ccw-slow, 22s)."""
+    micro_ticks = []
+    for i in range(24):
+        deg = i * 15
+        r_in = 49.0 if deg % 45 == 0 else 50.0
+        r_out = 53.5 if deg % 45 == 0 else 52.8
+        x1, y1 = polar(r_in, deg)
+        x2, y2 = polar(r_out, deg)
+        micro_ticks.append(
+            f'          <line x1="{f1(x1)}" y1="{f1(y1)}" x2="{f1(x2)}" y2="{f1(y2)}"/>'
+        )
+
+    parts = [
+        '        <circle cx="0" cy="0" r="54.8" fill="none" stroke="#38BDF8" stroke-width="0.8" stroke-opacity="0.46" stroke-dasharray="9 5 2 5"/>',
+        '        <g stroke="#67E8F9" stroke-width="0.85" stroke-opacity="0.52">',
+        *micro_ticks,
+        "        </g>",
+        '        <circle cx="0" cy="0" r="47.5" fill="none" stroke="#0284C7" stroke-width="0.95" stroke-opacity="0.72" stroke-dasharray="18 7 4 7"/>',
+    ]
+    return "\n".join(parts)
+
+
+def build_blueprint_schematics():
+    """Subtle Stark technical schematic/blueprint background lines (5-7% opacity)."""
+    parts = [
+        '    <g fill="none" stroke="#38BDF8" stroke-width="0.75" stroke-opacity="0.065">',
+        f'      <line x1="510" y1="{f1(CY)}" x2="890" y2="{f1(CY)}" stroke-dasharray="6 4"/>',
+        f'      <line x1="{f1(CX)}" y1="8" x2="{f1(CX)}" y2="232" stroke-dasharray="6 4"/>',
+        f'      <line x1="{f1(CX - 145)}" y1="{f1(CY - 145)}" x2="{f1(CX + 145)}" y2="{f1(CY + 145)}" stroke-opacity="0.05"/>',
+        f'      <line x1="{f1(CX - 145)}" y1="{f1(CY + 145)}" x2="{f1(CX + 145)}" y2="{f1(CY - 145)}" stroke-opacity="0.05"/>',
+        f'      <circle cx="{f1(CX)}" cy="{f1(CY)}" r="122" stroke-dasharray="18 8 4 8"/>',
+        f'      <circle cx="{f1(CX)}" cy="{f1(CY)}" r="144" stroke-opacity="0.05"/>',
+        '      <!-- Right-side CAD dimension traces -->',
+        '      <path d="M 804 42 L 842 42 L 856 56 L 882 56"/>',
+        '      <path d="M 808 198 L 844 198 L 858 184 L 882 184"/>',
+        '      <path d="M 556 32 L 584 32 L 598 46"/>',
+        '      <path d="M 556 208 L 584 208 L 598 194"/>',
+        '      <!-- Technical micro crosshairs -->',
+        '      <path d="M 544 64 L 552 64 M 548 60 L 548 68"/>',
+        '      <path d="M 848 92 L 856 92 M 852 88 L 852 96"/>',
+        '      <path d="M 838 152 L 846 152 M 842 148 L 842 156"/>',
+        '      <rect x="858" y="64" width="18" height="6" stroke-opacity="0.06"/>',
+        '      <rect x="858" y="170" width="18" height="6" stroke-opacity="0.06"/>',
+        "    </g>",
+    ]
+    return "\n".join(parts)
+
+
+# ==================== MAIN SVG ASSEMBLY ====================
+def generate_hero_svg():
+    schematics = build_blueprint_schematics()
+    layer1 = build_layer1_outer_brackets()
+    layer2 = build_layer2_radial_dial()
+    layer3 = build_layer3_luminous_core_ring()
+    layer4 = build_layer4_amber_scanner()
+    layer5 = build_layer5_inner_reticle()
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-labelledby="stark-hero-title stark-hero-desc">
-  <title id="stark-hero-title">J.A.R.V.I.S. Greetings: Naufal Satria Pradana (@FallSatria)</title>
-  <desc id="stark-hero-desc">Stark and J.A.R.V.I.S. animated 3D wireframe geodesic sphere banner introducing Naufal Satria Pradana, Informatics undergraduate in Surabaya, Indonesia and aspiring AI/ML Engineer.</desc>
+  <title id="stark-hero-title">J.A.R.V.I.S. Concentric HUD: Naufal Satria Pradana (@FallSatria)</title>
+  <desc id="stark-hero-desc">Live animated Stark and J.A.R.V.I.S. concentric mechanical HUD banner introducing Naufal Satria Pradana, Informatics undergraduate based in Surabaya, Indonesia and aspiring AI/ML Engineer.</desc>
 
   <style>
+    @keyframes spin-cw {{
+      from {{ transform: rotate(0deg); }}
+      to {{ transform: rotate(360deg); }}
+    }}
+    @keyframes spin-ccw {{
+      from {{ transform: rotate(360deg); }}
+      to {{ transform: rotate(0deg); }}
+    }}
+    @keyframes pulse-glow {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.72; }}
+    }}
     @keyframes status-ring {{
       0% {{ transform: scale(1); opacity: 0.72; }}
       72% {{ transform: scale(2.4); opacity: 0; }}
@@ -400,26 +330,20 @@ def generate_hero_svg():
       0%, 100% {{ opacity: 1; }}
       50% {{ opacity: 0.45; }}
     }}
-    @keyframes core-pulse {{
-      0%, 100% {{ transform: scale(1); opacity: 0.92; }}
-      50% {{ transform: scale(1.12); opacity: 0.58; }}
+    .spin-cw-slow {{
+      animation: spin-cw 42s linear infinite;
     }}
-    @keyframes core-ring-spin {{
-      from {{ transform: rotate(0deg); }}
-      to {{ transform: rotate(360deg); }}
+    .spin-ccw-med {{
+      animation: spin-ccw 28s linear infinite;
     }}
-    @keyframes star-twinkle-a {{
-      0%, 100% {{ opacity: 0.16; }}
-      50% {{ opacity: 0.62; }}
+    .pulse-glow {{
+      animation: pulse-glow 4.5s ease-in-out infinite;
     }}
-    @keyframes star-twinkle-b {{
-      0%, 100% {{ opacity: 0.52; }}
-      50% {{ opacity: 0.14; }}
+    .spin-cw-med {{
+      animation: spin-cw 18s linear infinite;
     }}
-    @keyframes star-twinkle-c {{
-      0%, 100% {{ opacity: 0.24; }}
-      40% {{ opacity: 0.68; }}
-      80% {{ opacity: 0.12; }}
+    .spin-ccw-slow {{
+      animation: spin-ccw 22s linear infinite;
     }}
     .status-pulse {{
       animation: status-ring 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
@@ -427,23 +351,14 @@ def generate_hero_svg():
     .amber-pulse {{
       animation: amber-breathe 2.8s ease-in-out infinite;
     }}
-    .jarvis-core-pulse {{
-      animation: core-pulse 3.6s ease-in-out infinite;
-    }}
-    .jarvis-core-ring {{
-      animation: core-ring-spin 28s linear infinite;
-    }}
-    .twinkle-a {{ animation: star-twinkle-a 5.2s ease-in-out infinite; }}
-    .twinkle-b {{ animation: star-twinkle-b 6.4s ease-in-out infinite; }}
-    .twinkle-c {{ animation: star-twinkle-c 7.2s ease-in-out infinite; }}
     @media (prefers-reduced-motion: reduce) {{
+      .spin-cw-slow,
+      .spin-ccw-med,
+      .pulse-glow,
+      .spin-cw-med,
+      .spin-ccw-slow,
       .status-pulse,
-      .amber-pulse,
-      .jarvis-core-pulse,
-      .jarvis-core-ring,
-      .twinkle-a,
-      .twinkle-b,
-      .twinkle-c {{
+      .amber-pulse {{
         animation: none;
       }}
       .status-pulse {{ opacity: 0; }}
@@ -467,30 +382,44 @@ def generate_hero_svg():
       <stop offset="32%" stop-color="#1E3A5F" stop-opacity="0.85"/>
       <stop offset="100%" stop-color="#1E3A5F" stop-opacity="0"/>
     </linearGradient>
-    <!-- Smooth Left-to-Right Dark Scrim for High-Contrast Typography -->
+    <!-- Smooth Left-to-Right Dark Scrim for High Typography Contrast -->
     <linearGradient id="left-text-scrim" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#111827" stop-opacity="0.96"/>
-      <stop offset="68%" stop-color="#111827" stop-opacity="0.90"/>
-      <stop offset="84%" stop-color="#111827" stop-opacity="0.52"/>
+      <stop offset="0%" stop-color="#111827" stop-opacity="0.95"/>
+      <stop offset="76%" stop-color="#111827" stop-opacity="0.90"/>
+      <stop offset="92%" stop-color="#111827" stop-opacity="0.50"/>
       <stop offset="100%" stop-color="#111827" stop-opacity="0"/>
     </linearGradient>
-    <!-- Controlled J.A.R.V.I.S. Amber + Cyan Core Radial Aura (zero heavy blur filter) -->
-    <radialGradient id="jarvis-sphere-halo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.20"/>
-      <stop offset="28%" stop-color="#F59E0B" stop-opacity="0.09"/>
-      <stop offset="62%" stop-color="#0284C7" stop-opacity="0.06"/>
+    <radialGradient id="hud-core-backdrop" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0C192C" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#0F172A" stop-opacity="0.72"/>
       <stop offset="100%" stop-color="#111827" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="jarvis-amber-core" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.88"/>
-      <stop offset="34%" stop-color="#F59E0B" stop-opacity="0.52"/>
-      <stop offset="72%" stop-color="#F59E0B" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    <radialGradient id="hud-ambient-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.12"/>
+      <stop offset="56%" stop-color="#0284C7" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#111827" stop-opacity="0"/>
     </radialGradient>
     <pattern id="blueprint-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#38BDF8" stroke-width="0.6" stroke-opacity="0.04"/>
-      <circle cx="0" cy="0" r="0.8" fill="#38BDF8" fill-opacity="0.05"/>
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#38BDF8" stroke-width="0.6" stroke-opacity="0.045"/>
+      <circle cx="0" cy="0" r="0.8" fill="#38BDF8" fill-opacity="0.055"/>
     </pattern>
+
+    <!-- Subtle Controlled Glow Filters (Luminous Cyan Core Ring & Core Text) -->
+    <filter id="cyan-core-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="core-text-glow" x="-25%" y="-40%" width="150%" height="180%">
+      <feGaussianBlur stdDeviation="1.2" result="tblur"/>
+      <feMerge>
+        <feMergeNode in="tblur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
     <clipPath id="hero-chamfer-clip">
       <polygon points="12,1 888,1 899,12 899,228 888,239 12,239 1,228 1,12"/>
     </clipPath>
@@ -499,66 +428,62 @@ def generate_hero_svg():
   <!-- Main Chamfered Card Surface -->
   <polygon points="12,0.5 888,0.5 899.5,12 899.5,228 888,239.5 12,239.5 0.5,228 0.5,12" fill="url(#stark-hero-surface)" stroke="#1E3A5F" stroke-width="1"/>
 
-  <!-- Clipped Interior Scene -->
   <g clip-path="url(#hero-chamfer-clip)">
-    <!-- Subtle 4% Blueprint Micro-Grid -->
+    <!-- Subtle Blueprint Micro-Grid + Technical Schematics (5-7% opacity) -->
     <rect x="1" y="1" width="898" height="238" fill="url(#blueprint-grid)"/>
+{schematics}
 
-    <!-- Subtle Floating Background Star / Data Particles -->
-    <g>
-{particle_svg}
-    </g>
+    <!-- ==================== RIGHT SIDE: Live 6-Layer J.A.R.V.I.S. Concentric HUD ==================== -->
+    <!-- Soft Optical Backing Halo Behind Concentric Rings -->
+    <circle cx="{f1(CX)}" cy="{f1(CY)}" r="116" fill="url(#hud-ambient-halo)"/>
+    <circle cx="{f1(CX)}" cy="{f1(CY)}" r="46.5" fill="url(#hud-core-backdrop)"/>
 
-    <!-- Soft Holographic Depth Halo Behind 3D Sphere -->
-    <circle cx="{fmt1(CX)}" cy="{fmt1(CY)}" r="126" fill="url(#jarvis-sphere-halo)"/>
-
-    <!-- Back Halves of Tilted Orbital Track Rings -->
-    <path d="{ring2_back}" fill="none" stroke="#F59E0B" stroke-width="0.7" stroke-opacity="0.14"/>
-    <path d="{ring1_back}" fill="none" stroke="#38BDF8" stroke-width="0.8" stroke-opacity="0.16" stroke-dasharray="4 4"/>
-
-    <!-- J.A.R.V.I.S. Pulsing Amber + Cyan Inner Neural Core -->
-    <g transform="translate({fmt1(CX)} {fmt1(CY)})">
-      <g class="jarvis-core-pulse">
-        <circle cx="0" cy="0" r="32" fill="url(#jarvis-amber-core)"/>
-        <circle cx="0" cy="0" r="14.5" fill="none" stroke="#F59E0B" stroke-width="1" stroke-opacity="0.58"/>
+    <!-- Layer 1: Outer Mechanical Brackets & Micro Notches (spin-cw-slow, 42s) -->
+    <g transform="translate({f1(CX)}, {f1(CY)})">
+      <g class="spin-cw-slow">
+{layer1}
       </g>
-      <g class="jarvis-core-ring">
-        <circle cx="0" cy="0" r="21" fill="none" stroke="#F59E0B" stroke-width="0.85" stroke-opacity="0.4" stroke-dasharray="6 4 2 4"/>
+    </g>
+
+    <!-- Layer 2: 72-Tick Precision Radial Degree Dial (spin-ccw-med, 28s) -->
+    <g transform="translate({f1(CX)}, {f1(CY)})">
+      <g class="spin-ccw-med">
+{layer2}
       </g>
-      <circle cx="0" cy="0" r="6.2" fill="#0C4A6E" fill-opacity="0.7" stroke="#38BDF8" stroke-width="1"/>
-      <circle cx="0" cy="0" r="2.8" fill="#BAE6FD"/>
     </g>
 
-    <!-- Animated 3D Geodesic Wireframe Sphere (120 Edges, True Perspective & Depth Shading) -->
-    <g fill="none" stroke-width="0.95" stroke-linecap="round">
-{chr(10).join(edge_elements)}
+    <!-- Layer 3: Luminous Cyan Core Ring (pulse-glow, 4.5s) -->
+    <g transform="translate({f1(CX)}, {f1(CY)})">
+      <g class="pulse-glow">
+{layer3}
+      </g>
     </g>
 
-    <!-- Animated 3D Glowing Surface Vertex Nodes (42 Nodes: Cyan + Amber Hubs) -->
-    <g>
-{chr(10).join(node_elements)}
+    <!-- Layer 4: Amber Scanner Arc & 5 Curved Indicator Dots (spin-cw-med, 18s) -->
+    <g transform="translate({f1(CX)}, {f1(CY)})">
+      <g class="spin-cw-med">
+{layer4}
+      </g>
     </g>
 
-    <!-- Front Halves of Tilted Orbital Track Rings -->
-    <path d="{ring1_front}" fill="none" stroke="#38BDF8" stroke-width="0.8" stroke-opacity="0.32" stroke-dasharray="4 4"/>
-    <path d="{ring2_front}" fill="none" stroke="#F59E0B" stroke-width="0.7" stroke-opacity="0.28"/>
-
-    <!-- Counter-Rotating Animated 3D Orbital Ring Dashes -->
-    <g fill="none" stroke="#38BDF8" stroke-width="1.15" stroke-linecap="round">
-{ring1_dashes}
-    </g>
-    <g fill="none" stroke="#F59E0B" stroke-width="0.9" stroke-linecap="round">
-{ring2_dashes}
+    <!-- Layer 5: Inner Wireframe Reticle & Micro Dial (spin-ccw-slow, 22s) -->
+    <g transform="translate({f1(CX)}, {f1(CY)})">
+      <g class="spin-ccw-slow">
+{layer5}
+      </g>
     </g>
 
-    <!-- Smooth Left-to-Right Dark Scrim Guaranteeing High Text Contrast -->
-    <rect x="0" y="0" width="640" height="{HEIGHT}" fill="url(#left-text-scrim)"/>
+    <!-- Layer 6: Static Crisp Core Label (J.A.R.V.I.S.) -->
+    <text x="{f1(CX)}" y="124" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#E0F2FE" letter-spacing="1.15" filter="url(#core-text-glow)">J.A.R.V.I.S.</text>
 
-    <!-- ==================== LEFT COLUMN: Clean Greeting Typography ==================== -->
+    <!-- Smooth Dark Scrim Behind Left Greeting Column -->
+    <rect x="0" y="0" width="582" height="{HEIGHT}" fill="url(#left-text-scrim)"/>
+
+    <!-- ==================== LEFT SIDE: Clean High-Contrast Greetings ==================== -->
     <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
       <!-- Top Row: Pulsing Cyan Dot + Tag + Amber ONLINE Pill -->
       <g>
-        <g transform="translate(30 40)">
+        <g transform="translate(30, 40)">
           <circle class="status-pulse" cx="0" cy="0" r="3.4" fill="none" stroke="#38BDF8" stroke-width="1"/>
           <circle cx="0" cy="0" r="3" fill="#38BDF8"/>
         </g>
@@ -602,10 +527,7 @@ def generate_hero_svg():
         f.write(svg)
 
     size_bytes = os.path.getsize(OUTPUT_PATH)
-    print(
-        f"Generated {OUTPUT_PATH} ({size_bytes:,} bytes / {size_bytes / 1024:.1f} KB) "
-        f"with {NUM_FRAMES} keyframes, {len(edges)} edges, {len(verts)} nodes."
-    )
+    print(f"Generated {OUTPUT_PATH} ({size_bytes:,} bytes / {size_bytes / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":
