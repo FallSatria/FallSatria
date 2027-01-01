@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="./assets/stark/hero.svg" alt="STARKNET AI Telemetry: Naufal Satria Pradana (@FallSatria) - NODE ID-SBY" width="900" />
+  <img src="./assets/stark/hero.svg?v=2" alt="J.A.R.V.I.S. Greetings: Naufal Satria Pradana (@FallSatria)" width="900" />
 </p>
 
 <p align="center">
-  <img src="./assets/stark/protocols.svg" alt="System Protocols: Multi-Unit Profile covering AI and Machine Learning, Core Algorithms and Logic, Backend and Deployment, and Analytics and Prototyping" width="900" />
+  <img src="./assets/stark/languages.svg" alt="J.A.R.V.I.S. Language Distribution: Isometric 3D Pie Chart covering Python (48.0%), C++ (24.0%), Go (16.0%), and SQL (12.0%)" width="900" />
 </p>
 
 <p align="center">
