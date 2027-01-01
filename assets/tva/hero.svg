@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 216" width="900" height="216" role="img" aria-labelledby="tva-hero-title tva-hero-desc">
+  <title id="tva-hero-title">TVA Variant File: Naufal Satria Pradana (@FallSatria)</title>
+  <desc id="tva-hero-desc">Retro-futuristic 1970s TVA CRT terminal banner for Naufal Satria Pradana, Informatics Undergraduate and Aspiring AI/ML Engineer, paired with a Sacred Timeline monitor showing four Nexus branches.</desc>
+
+  <style>
+    @keyframes amber-pulse-ring {
+      0% { transform: scale(1); opacity: 0.78; }
+      70% { transform: scale(2.35); opacity: 0; }
+      100% { transform: scale(2.35); opacity: 0; }
+    }
+    @keyframes node-breathe {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.75); opacity: 0.15; }
+    }
+    @keyframes sacred-flow {
+      from { stroke-dashoffset: 160; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes branch-flow {
+      from { stroke-dashoffset: 120; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes stability-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .status-pulse {
+      animation: amber-pulse-ring 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    }
+    .sacred-stream {
+      animation: sacred-flow 6s linear infinite;
+    }
+    .branch-stream-1 {
+      animation: branch-flow 5.4s linear infinite;
+    }
+    .branch-stream-2 {
+      animation: branch-flow 6.2s linear infinite;
+      animation-delay: -1.4s;
+    }
+    .branch-stream-3 {
+      animation: branch-flow 5.8s linear infinite;
+      animation-delay: -2.6s;
+    }
+    .branch-stream-4 {
+      animation: branch-flow 6.6s linear infinite;
+      animation-delay: -3.5s;
+    }
+    .nexus-ring-1 {
+      animation: node-breathe 3.0s ease-in-out infinite;
+    }
+    .nexus-ring-2 {
+      animation: node-breathe 3.0s ease-in-out infinite;
+      animation-delay: 0.75s;
+    }
+    .nexus-ring-3 {
+      animation: node-breathe 3.0s ease-in-out infinite;
+      animation-delay: 1.5s;
+    }
+    .nexus-ring-4 {
+      animation: node-breathe 3.0s ease-in-out infinite;
+      animation-delay: 2.25s;
+    }
+    .stab-active {
+      animation: stability-blink 2.4s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .status-pulse,
+      .sacred-stream,
+      .branch-stream-1,
+      .branch-stream-2,
+      .branch-stream-3,
+      .branch-stream-4,
+      .nexus-ring-1,
+      .nexus-ring-2,
+      .nexus-ring-3,
+      .nexus-ring-4,
+      .stab-active {
+        animation: none;
+      }
+      .status-pulse { opacity: 0; }
+      .nexus-ring-1, .nexus-ring-2, .nexus-ring-3, .nexus-ring-4 { opacity: 0.45; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="tva-card-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#201B16"/>
+      <stop offset="52%" stop-color="#1C1814"/>
+      <stop offset="100%" stop-color="#181410"/>
+    </linearGradient>
+    <linearGradient id="tva-top-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="38%" stop-color="#D97706" stop-opacity="0.85"/>
+      <stop offset="76%" stop-color="#785224" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#3A2F22" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tva-divider" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="22%" stop-color="#D97706" stop-opacity="0.8"/>
+      <stop offset="52%" stop-color="#785224" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#3A2F22"/>
+    </linearGradient>
+    <linearGradient id="sacred-core" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.5"/>
+      <stop offset="18%" stop-color="#F59E0B"/>
+      <stop offset="82%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.7"/>
+    </linearGradient>
+    <pattern id="crt-scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#F5E9C8" fill-opacity="0.045"/>
+    </pattern>
+    <pattern id="crt-screen-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#3A2F22" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+    <clipPath id="hero-bezel-clip">
+      <rect x="1" y="1" width="898" height="214" rx="7.5"/>
+    </clipPath>
+    <clipPath id="monitor-screen-clip">
+      <rect x="537" y="44" width="338" height="102"/>
+    </clipPath>
+  </defs>
+
+  <!-- Primary CRT Surface & Scanline Texture -->
+  <rect x="0.5" y="0.5" width="899" height="215" rx="8" fill="url(#tva-card-bg)"/>
+  <rect x="1" y="1" width="898" height="214" fill="url(#crt-scanlines)" clip-path="url(#hero-bezel-clip)"/>
+  <!-- Thin Top Amber Highlight Line -->
+  <rect x="1" y="0.5" width="898" height="2" fill="url(#tva-top-bar)" clip-path="url(#hero-bezel-clip)"/>
+  <!-- Outer Subtle Border -->
+  <rect x="0.5" y="0.5" width="899" height="215" rx="8" fill="none" stroke="#3A2F22" stroke-width="1"/>
+
+  <!-- Thin Amber CRT Corner Brackets -->
+  <path d="M 9 20 L 9 9 L 20 9" fill="none" stroke="#F59E0B" stroke-width="1.25" stroke-opacity="0.9"/>
+  <path d="M 880 9 L 891 9 L 891 20" fill="none" stroke="#D97706" stroke-width="1.2" stroke-opacity="0.75"/>
+  <path d="M 9 196 L 9 207 L 20 207" fill="none" stroke="#D97706" stroke-width="1.2" stroke-opacity="0.75"/>
+  <path d="M 880 207 L 891 207 L 891 196" fill="none" stroke="#F59E0B" stroke-width="1.25" stroke-opacity="0.9"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <!-- ==================== LEFT COLUMN (~57% width: x=24..520) ==================== -->
+    <!-- Top Label + Amber-Bordered Timeline Pill -->
+    <text x="24" y="38.5" font-size="11.5" font-weight="700" letter-spacing="1.15">
+      <tspan fill="#F5E9C8">TVA </tspan><tspan fill="#F59E0B">//</tspan><tspan fill="#B5A47A" font-weight="600"> VARIANT FILE</tspan>
+    </text>
+
+    <rect x="196" y="23" width="144" height="22" rx="4" fill="#12100E" stroke="#D97706" stroke-width="1"/>
+    <text x="268" y="37.5" text-anchor="middle" font-size="10" letter-spacing="0.65">
+      <tspan fill="#B5A47A">TIMELINE: </tspan><tspan fill="#F59E0B" font-weight="700">616-SBY</tspan>
+    </text>
+
+    <!-- Calibration Divider -->
+    <rect x="24" y="55.5" width="496" height="1" fill="url(#tva-divider)"/>
+    <rect x="24" y="54.5" width="18" height="3" rx="1" fill="#F59E0B"/>
+
+    <!-- Main Identity Title + Handle -->
+    <text x="24" y="96" letter-spacing="0.25">
+      <tspan font-size="22" font-weight="700" fill="#F5E9C8">NAUFAL SATRIA PRADANA</tspan><tspan font-size="13.5" font-weight="700" fill="#F59E0B"> // </tspan><tspan font-size="13.5" font-weight="500" fill="#B5A47A">@FallSatria</tspan>
+    </text>
+
+    <!-- Subtitle -->
+    <text x="24" y="122" font-size="12.5" font-weight="400" fill="#B5A47A" letter-spacing="0.15">
+      Informatics Undergraduate &#8226; Aspiring AI/ML Engineer
+    </text>
+
+    <!-- Active Focus Status Readout -->
+    <rect x="24" y="148" width="496" height="40" rx="5" fill="#12100E" stroke="#3A2F22" stroke-width="1"/>
+    <rect x="24.5" y="156" width="2" height="24" rx="1" fill="#F59E0B"/>
+    <g transform="translate(42, 168)">
+      <circle class="status-pulse" cx="0" cy="0" r="3.5" fill="none" stroke="#F59E0B" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="3.2" fill="#F59E0B"/>
+    </g>
+    <text x="56" y="172" font-size="10.4" letter-spacing="0.1">
+      <tspan fill="#F59E0B" font-weight="700">ACTIVE_FOCUS:</tspan><tspan fill="#F5E9C8"> Machine Learning, Backend Systems &amp; Clean Architecture</tspan>
+    </text>
+
+    <!-- ==================== RIGHT COLUMN (~43% width: x=536..876) ==================== -->
+    <!-- Framed CRT Mini Monitor: TIMELINE_MONITOR -->
+    <rect x="536" y="20" width="340" height="176" rx="6" fill="#12100E" stroke="#785224" stroke-width="1"/>
+    <!-- Monitor Header Bar -->
+    <path d="M 542 20 L 870 20 A 6 6 0 0 1 876 26 L 876 44 L 536 44 L 536 26 A 6 6 0 0 1 542 20 Z" fill="#231E19"/>
+    <line x1="536" y1="44" x2="876" y2="44" stroke="#3A2F22" stroke-width="1"/>
+
+    <!-- Monitor Header Labels -->
+    <rect x="548" y="30" width="4" height="4" rx="0.5" fill="#F59E0B"/>
+    <text x="558" y="35.5" font-size="9.5" font-weight="700" letter-spacing="0.95" fill="#F5E9C8">
+      TIMELINE_MONITOR
+    </text>
+    <text x="864" y="35.5" text-anchor="end" font-size="9.5" letter-spacing="0.65">
+      <tspan fill="#B5A47A">VARIANCE: </tspan><tspan fill="#F59E0B" font-weight="700">NOMINAL</tspan>
+    </text>
+
+    <!-- Sacred Timeline Oscilloscope Viewport (y=44..146) -->
+    <g clip-path="url(#monitor-screen-clip)">
+      <!-- Calibration Grid & Scanlines inside Screen -->
+      <rect x="537" y="44" width="338" height="102" fill="url(#crt-screen-grid)"/>
+      <rect x="537" y="44" width="338" height="102" fill="url(#crt-scanlines)"/>
+
+      <!-- Subtle Threshold Bound Lines -->
+      <line x1="544" y1="58" x2="868" y2="58" stroke="#785224" stroke-width="0.75" stroke-dasharray="3 4" stroke-opacity="0.55"/>
+      <line x1="544" y1="132" x2="868" y2="132" stroke="#785224" stroke-width="0.75" stroke-dasharray="3 4" stroke-opacity="0.55"/>
+
+      <!-- Left & Right Calibration Scale Ticks -->
+      <path d="M 542 58 L 546 58 M 542 76 L 545 76 M 542 95 L 548 95 M 542 114 L 545 114 M 542 132 L 546 132" fill="none" stroke="#785224" stroke-width="0.9"/>
+      <path d="M 866 58 L 870 58 M 867 76 L 870 76 M 864 95 L 870 95 M 867 114 L 870 114 M 866 132 L 870 132" fill="none" stroke="#785224" stroke-width="0.9"/>
+
+      <!-- 4 Nexus Branch Curves (Multi-Character Micro-Accents, flush on Sacred Timeline) -->
+      <!-- Branch 1: Ultron (#EF4444) -->
+      <path d="M 592.4 91.5 C 622 90, 648 64, 702 64 L 860 64" fill="none" stroke="#EF4444" stroke-width="3.2" stroke-opacity="0.16" stroke-linecap="round"/>
+      <path d="M 592.4 91.5 C 622 90, 648 64, 702 64 L 860 64" fill="none" stroke="#EF4444" stroke-width="1.35" stroke-opacity="0.92" stroke-linecap="round"/>
+      <path class="branch-stream-1" d="M 592.4 91.5 C 622 90, 648 64, 702 64 L 860 64" fill="none" stroke="#F5E9C8" stroke-width="1.1" stroke-opacity="0.6" stroke-dasharray="14 106" stroke-linecap="round"/>
+
+      <!-- Branch 2: Doctor Doom (#10B981) -->
+      <path d="M 645.4 98.1 C 674 100, 698 126, 748 126 L 860 126" fill="none" stroke="#10B981" stroke-width="3.2" stroke-opacity="0.16" stroke-linecap="round"/>
+      <path d="M 645.4 98.1 C 674 100, 698 126, 748 126 L 860 126" fill="none" stroke="#10B981" stroke-width="1.35" stroke-opacity="0.92" stroke-linecap="round"/>
+      <path class="branch-stream-2" d="M 645.4 98.1 C 674 100, 698 126, 748 126 L 860 126" fill="none" stroke="#F5E9C8" stroke-width="1.1" stroke-opacity="0.6" stroke-dasharray="14 106" stroke-linecap="round"/>
+
+      <!-- Branch 3: Stark (#38BDF8) -->
+      <path d="M 700 95 C 724 91, 746 78, 788 78 L 860 78" fill="none" stroke="#38BDF8" stroke-width="3.2" stroke-opacity="0.16" stroke-linecap="round"/>
+      <path d="M 700 95 C 724 91, 746 78, 788 78 L 860 78" fill="none" stroke="#38BDF8" stroke-width="1.35" stroke-opacity="0.92" stroke-linecap="round"/>
+      <path class="branch-stream-3" d="M 700 95 C 724 91, 746 78, 788 78 L 860 78" fill="none" stroke="#F5E9C8" stroke-width="1.1" stroke-opacity="0.6" stroke-dasharray="14 106" stroke-linecap="round"/>
+
+      <!-- Branch 4: Shuri / Wakanda (#A855F7) -->
+      <path d="M 766 93.2 C 786 96.5, 800 112, 828 112 L 860 112" fill="none" stroke="#A855F7" stroke-width="3.2" stroke-opacity="0.16" stroke-linecap="round"/>
+      <path d="M 766 93.2 C 786 96.5, 800 112, 828 112 L 860 112" fill="none" stroke="#A855F7" stroke-width="1.35" stroke-opacity="0.92" stroke-linecap="round"/>
+      <path class="branch-stream-4" d="M 766 93.2 C 786 96.5, 800 112, 828 112 L 860 112" fill="none" stroke="#F5E9C8" stroke-width="1.1" stroke-opacity="0.6" stroke-dasharray="14 106" stroke-linecap="round"/>
+
+      <!-- Sacred Timeline Central Amber Wave (Layered Vector Glow) -->
+      <path d="M 544 95 C 570 90, 596 90, 622 95 C 648 100, 674 100, 700 95 C 726 90, 752 90, 778 95 C 804 100, 832 98, 864 95" fill="none" stroke="#F59E0B" stroke-width="7" stroke-opacity="0.13" stroke-linecap="round"/>
+      <path d="M 544 95 C 570 90, 596 90, 622 95 C 648 100, 674 100, 700 95 C 726 90, 752 90, 778 95 C 804 100, 832 98, 864 95" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-opacity="0.32" stroke-linecap="round"/>
+      <path d="M 544 95 C 570 90, 596 90, 622 95 C 648 100, 674 100, 700 95 C 726 90, 752 90, 778 95 C 804 100, 832 98, 864 95" fill="none" stroke="url(#sacred-core)" stroke-width="1.8" stroke-linecap="round"/>
+      <path class="sacred-stream" d="M 544 95 C 570 90, 596 90, 622 95 C 648 100, 674 100, 700 95 C 726 90, 752 90, 778 95 C 804 100, 832 98, 864 95" fill="none" stroke="#F5E9C8" stroke-width="1.3" stroke-opacity="0.78" stroke-dasharray="24 136" stroke-linecap="round"/>
+
+      <!-- Pulsing Nexus Junction Nodes -->
+      <g transform="translate(592.4, 91.5)">
+        <circle class="nexus-ring-1" cx="0" cy="0" r="4.2" fill="none" stroke="#EF4444" stroke-width="1"/>
+        <circle cx="0" cy="0" r="2.7" fill="#12100E" stroke="#EF4444" stroke-width="1.4"/>
+      </g>
+      <g transform="translate(645.4, 98.1)">
+        <circle class="nexus-ring-2" cx="0" cy="0" r="4.2" fill="none" stroke="#10B981" stroke-width="1"/>
+        <circle cx="0" cy="0" r="2.7" fill="#12100E" stroke="#10B981" stroke-width="1.4"/>
+      </g>
+      <g transform="translate(700, 95)">
+        <circle class="nexus-ring-3" cx="0" cy="0" r="4.2" fill="none" stroke="#38BDF8" stroke-width="1"/>
+        <circle cx="0" cy="0" r="2.7" fill="#12100E" stroke="#38BDF8" stroke-width="1.4"/>
+      </g>
+      <g transform="translate(766, 93.2)">
+        <circle class="nexus-ring-4" cx="0" cy="0" r="4.2" fill="none" stroke="#A855F7" stroke-width="1"/>
+        <circle cx="0" cy="0" r="2.7" fill="#12100E" stroke="#A855F7" stroke-width="1.4"/>
+      </g>
+
+      <!-- Terminal Branch Markers -->
+      <circle cx="860" cy="64" r="2.2" fill="#EF4444"/>
+      <circle cx="860" cy="78" r="2.2" fill="#38BDF8"/>
+      <circle cx="864" cy="95" r="2.5" fill="#F59E0B"/>
+      <circle cx="860" cy="112" r="2.2" fill="#A855F7"/>
+      <circle cx="860" cy="126" r="2.2" fill="#10B981"/>
+    </g>
+
+    <!-- Compact Monitor Telemetry Footer (y=146..196) -->
+    <path d="M 536 146 L 876 146 L 876 190 A 6 6 0 0 1 870 196 L 542 196 A 6 6 0 0 1 536 190 Z" fill="#181410"/>
+    <line x1="536" y1="146" x2="876" y2="146" stroke="#3A2F22" stroke-width="1"/>
+
+    <!-- Telemetry Row 1 -->
+    <text x="548" y="164" font-size="9.5" letter-spacing="0.55">
+      <tspan fill="#B5A47A">LOC: </tspan><tspan fill="#F5E9C8" font-weight="600">ID-SBY</tspan>
+    </text>
+    <text x="864" y="164" text-anchor="end" font-size="9.5" letter-spacing="0.55">
+      <tspan fill="#B5A47A">BRANCHES: </tspan><tspan fill="#F59E0B" font-weight="700">04</tspan>
+    </text>
+
+    <!-- Subtle Row Hairline -->
+    <line x1="548" y1="171.5" x2="864" y2="171.5" stroke="#2B2219" stroke-width="1"/>
+
+    <!-- Telemetry Row 2: Coordinates + Amber Stability Indicator Bar -->
+    <text x="548" y="187" font-size="9.2" fill="#B5A47A" letter-spacing="0.7">7.25S 112.75E</text>
+
+    <g>
+      <text x="752" y="187" text-anchor="end" font-size="8.5" fill="#B5A47A" letter-spacing="0.6">STABILITY</text>
+      <rect x="760" y="180.5" width="11" height="6" rx="1" fill="#785224"/>
+      <rect x="773.5" y="180.5" width="11" height="6" rx="1" fill="#92400E"/>
+      <rect x="787" y="180.5" width="11" height="6" rx="1" fill="#B45309"/>
+      <rect x="800.5" y="180.5" width="11" height="6" rx="1" fill="#D97706"/>
+      <rect x="814" y="180.5" width="11" height="6" rx="1" fill="#F59E0B"/>
+      <rect x="827.5" y="180.5" width="11" height="6" rx="1" fill="#F59E0B"/>
+      <rect class="stab-active" x="841" y="180.5" width="11" height="6" rx="1" fill="#FBBF24"/>
+      <rect x="854.5" y="180.5" width="9.5" height="6" rx="1" fill="#2A221A" stroke="#3A2F22" stroke-width="0.6"/>
+    </g>
+
+    <!-- Crisp Outer Bezel Overlay for Monitor -->
+    <rect x="536" y="20" width="340" height="176" rx="6" fill="none" stroke="#785224" stroke-width="1"/>
+  </g>
+</svg>
