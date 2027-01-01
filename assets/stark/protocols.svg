@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 288" width="900" height="288" role="img" aria-labelledby="stark-protocols-title stark-protocols-desc">
+  <title id="stark-protocols-title">SYSTEM PROTOCOLS: Multi-Unit Profile</title>
+  <desc id="stark-protocols-desc">Two by two grid of four Stark telemetry protocol cards representing AI and Machine Learning (Ultron Directive), Core Algorithms and Logic (Doom Protocol), Backend and Deployment (Stark Systems), and Analytics and Prototyping (Shuri Lab).</desc>
+
+  <defs>
+    <linearGradient id="protocols-top-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#1E3A5F" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#1E3A5F" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Calmer Outer Container Surface -->
+  <rect x="0.5" y="0.5" width="899" height="287" rx="6" fill="#111827" stroke="#1E3A5F" stroke-width="1"/>
+  <line x1="6" y1="1.25" x2="894" y2="1.25" stroke="url(#protocols-top-line)" stroke-width="1"/>
+
+  <!-- Header Bar (y=0..40) -->
+  <line x1="1" y1="40" x2="899" y2="40" stroke="#1E3A5F" stroke-width="1"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <rect x="24" y="15" width="2.5" height="11" fill="#38BDF8"/>
+    <text x="34" y="24.5" font-size="11" font-weight="700" fill="#E2E8F0" letter-spacing="1.1">SYSTEM PROTOCOLS <tspan fill="#38BDF8" font-weight="600">// MULTI-UNIT PROFILE</tspan></text>
+
+    <circle cx="752" cy="20.5" r="2.5" fill="#F59E0B"/>
+    <text x="876" y="24.5" text-anchor="end" font-size="10" font-weight="600" fill="#94A3B8" letter-spacing="0.8">UNITS: 04 <tspan fill="#F59E0B" font-weight="700">ONLINE</tspan></text>
+
+    <!-- ==================== CARD 01: ULTRON_DIRECTIVE (Top-Left) ==================== -->
+    <g transform="translate(24 56)">
+      <rect x="0" y="0" width="418" height="100" rx="4" fill="#162032" stroke="#1E3A5F" stroke-width="1"/>
+      <!-- 2px Left Multi-Character Accent Bar (Ultron #EF4444) -->
+      <rect x="0.5" y="1" width="2" height="98" rx="1" fill="#EF4444"/>
+
+      <!-- Ultron Geometric Visor Emblem (26x26, Top-Right) -->
+      <g transform="translate(376 12)" fill="none" stroke="#EF4444" stroke-linecap="square" stroke-linejoin="miter">
+        <polygon points="4,7 13,2.5 22,7 20,18 13,23.5 6,18" fill="#EF4444" fill-opacity="0.06" stroke-width="1.2"/>
+        <polyline points="5.5,9.5 13,13 20.5,9.5" stroke-width="1.25"/>
+        <polygon points="7,12.2 11.4,13.7 10.6,15.1 6.8,13.7" fill="#EF4444" stroke="none"/>
+        <polygon points="19,12.2 14.6,13.7 15.4,15.1 19.2,13.7" fill="#EF4444" stroke="none"/>
+        <polyline points="9.2,18.2 13,16.8 16.8,18.2" stroke-width="1.1"/>
+        <line x1="10.8" y1="20.4" x2="15.2" y2="20.4" stroke-width="1.1"/>
+      </g>
+
+      <!-- Card Copy -->
+      <text x="18" y="22" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.9">[ULTRON_DIRECTIVE]</text>
+      <text x="18" y="43" font-size="14.5" font-weight="700" fill="#E2E8F0" letter-spacing="0.2">AI &amp; Machine Learning</text>
+      <text x="18" y="61" font-size="10" font-weight="400" fill="#94A3B8">Model training, data pipelines &amp; intelligent automation.</text>
+
+      <!-- Metadata Footer + Faint Micro Ruler -->
+      <line x1="18" y1="74" x2="400" y2="74" stroke="#1E3A5F" stroke-width="1" stroke-opacity="0.75"/>
+      <text x="18" y="89.5" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.7">PROTOCOL_01 // <tspan fill="#38BDF8">VERIFIED</tspan></text>
+      <g stroke="#1E3A5F" stroke-width="1">
+        <line x1="344" y1="84" x2="344" y2="90"/>
+        <line x1="352" y1="86" x2="352" y2="90"/>
+        <line x1="360" y1="86" x2="360" y2="90"/>
+        <line x1="368" y1="84" x2="368" y2="90" stroke="#38BDF8" stroke-opacity="0.45"/>
+        <line x1="376" y1="86" x2="376" y2="90"/>
+        <line x1="384" y1="86" x2="384" y2="90"/>
+        <line x1="392" y1="84" x2="392" y2="90"/>
+        <line x1="400" y1="83" x2="400" y2="90" stroke="#38BDF8" stroke-opacity="0.45"/>
+      </g>
+    </g>
+
+    <!-- ==================== CARD 02: DOOM_PROTOCOL (Top-Right) ==================== -->
+    <g transform="translate(458 56)">
+      <rect x="0" y="0" width="418" height="100" rx="4" fill="#162032" stroke="#1E3A5F" stroke-width="1"/>
+      <!-- 2px Left Multi-Character Accent Bar (Doom #10B981) -->
+      <rect x="0.5" y="1" width="2" height="98" rx="1" fill="#10B981"/>
+
+      <!-- Doctor Doom Geometric Mask/Hood Emblem (26x26, Top-Right) -->
+      <g transform="translate(376 12)" fill="none" stroke="#10B981" stroke-linecap="square" stroke-linejoin="miter">
+        <polygon points="13,2 22,8 23,19.5 17.5,24 8.5,24 3,19.5 4,8" fill="#10B981" fill-opacity="0.06" stroke-width="1.2"/>
+        <polygon points="13,5.5 18.8,9.5 18,18.8 13,21.8 8,18.8 7.2,9.5" stroke-width="1.1"/>
+        <line x1="8.8" y1="11.8" x2="11.8" y2="12.5" stroke-width="1.5"/>
+        <line x1="17.2" y1="11.8" x2="14.2" y2="12.5" stroke-width="1.5"/>
+        <line x1="9.6" y1="16.2" x2="16.4" y2="16.2" stroke-width="1"/>
+        <line x1="10.8" y1="16.2" x2="10.8" y2="19.6" stroke-width="1.1"/>
+        <line x1="13" y1="16.2" x2="13" y2="20.2" stroke-width="1.1"/>
+        <line x1="15.2" y1="16.2" x2="15.2" y2="19.6" stroke-width="1.1"/>
+      </g>
+
+      <!-- Card Copy -->
+      <text x="18" y="22" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.9">[DOOM_PROTOCOL]</text>
+      <text x="18" y="43" font-size="14.5" font-weight="700" fill="#E2E8F0" letter-spacing="0.2">Core Algorithms &amp; Logic</text>
+      <text x="18" y="61" font-size="10" font-weight="400" fill="#94A3B8">Data structures, C++/Go systems &amp; complexity optimization.</text>
+
+      <!-- Metadata Footer + Faint Micro Ruler -->
+      <line x1="18" y1="74" x2="400" y2="74" stroke="#1E3A5F" stroke-width="1" stroke-opacity="0.75"/>
+      <text x="18" y="89.5" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.7">PROTOCOL_02 // <tspan fill="#38BDF8">VERIFIED</tspan></text>
+      <g stroke="#1E3A5F" stroke-width="1">
+        <line x1="344" y1="84" x2="344" y2="90"/>
+        <line x1="352" y1="86" x2="352" y2="90"/>
+        <line x1="360" y1="86" x2="360" y2="90"/>
+        <line x1="368" y1="84" x2="368" y2="90" stroke="#38BDF8" stroke-opacity="0.45"/>
+        <line x1="376" y1="86" x2="376" y2="90"/>
+        <line x1="384" y1="86" x2="384" y2="90"/>
+        <line x1="392" y1="84" x2="392" y2="90"/>
+        <line x1="400" y1="83" x2="400" y2="90" stroke="#38BDF8" stroke-opacity="0.45"/>
+      </g>
+    </g>
+
+    <!-- ==================== CARD 03: STARK_SYSTEMS (Bottom-Left) ==================== -->
+    <g transform="translate(24 172)">
+      <rect x="0" y="0" width="418" height="100" rx="4" fill="#162032" stroke="#1E3A5F" stroke-width="1"/>
+      <!-- 2px Left Multi-Character Accent Bar (Stark #38BDF8) -->
+      <rect x="0.5" y="1" width="2" height="98" rx="1" fill="#38BDF8"/>
+
+      <!-- Stark Geometric Arc Reactor Emblem (26x26, Top-Right) -->
+      <g transform="translate(389 25)" fill="none" stroke="#38BDF8">
+        <circle cx="0" cy="0" r="10.5" fill="#38BDF8" fill-opacity="0.06" stroke-width="1.2"/>
+        <g stroke-width="1.55">
+          <line x1="0" y1="-10.2" x2="0" y2="-6.8"/>
+          <line x1="0" y1="-10.2" x2="0" y2="-6.8" transform="rotate(60)"/>
+          <line x1="0" y1="-10.2" x2="0" y2="-6.8" transform="rotate(120)"/>
+          <line x1="0" y1="-10.2" x2="0" y2="-6.8" transform="rotate(180)"/>
+          <line x1="0" y1="-10.2" x2="0" y2="-6.8" transform="rotate(240)"/>
+          <line x1="0" y1="-10.2" x2="0" y2="-6.8" transform="rotate(300)"/>
+        </g>
+        <circle cx="0" cy="0" r="6" stroke-width="1.1"/>
+        <circle cx="0" cy="0" r="2.2" fill="#38BDF8" stroke="none"/>
+      </g>
+
+      <!-- Card Copy -->
+      <text x="18" y="22" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.9">[STARK_SYSTEMS]</text>
+      <text x="18" y="43" font-size="14.5" font-weight="700" fill="#E2E8F0" letter-spacing="0.2">Backend &amp; Deployment</text>
+      <text x="18" y="61" font-size="10" font-weight="400" fill="#94A3B8">API architecture, relational databases &amp; containerization.</text>
+
+      <!-- Metadata Footer + Faint Micro Ruler -->
+      <line x1="18" y1="74" x2="400" y2="74" stroke="#1E3A5F" stroke-width="1" stroke-opacity="0.75"/>
+      <text x="18" y="89.5" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.7">PROTOCOL_03 // <tspan fill="#38BDF8">VERIFIED</tspan></text>
+      <g stroke="#1E3A5F" stroke-width="1">
+        <line x1="344" y1="84" x2="344" y2="90"/>
+        <line x1="352" y1="86" x2="352" y2="90"/>
+        <line x1="360" y1="86" x2="360" y2="90"/>
+        <line x1="368" y1="84" x2="368" y2="90" stroke="#38BDF8" stroke-opacity="0.45"/>
+        <line x1="376" y1="86" x2="376" y2="90"/>
+        <line x1="384" y1="86" x2="384" y2="90"/>
+        <line x1="392" y1="84" x2="392" y2="90"/>
+        <line x1="400" y1="83" x2="400" y2="90" stroke="#38BDF8" stroke-opacity="0.45"/>
+      </g>
+    </g>
+
+    <!-- ==================== CARD 04: SHURI_LAB (Bottom-Right) ==================== -->
+    <g transform="translate(458 172)">
+      <rect x="0" y="0" width="418" height="100" rx="4" fill="#162032" stroke="#1E3A5F" stroke-width="1"/>
+      <!-- 2px Left Multi-Character Accent Bar (Shuri / Wakanda #A855F7) -->
+      <rect x="0.5" y="1" width="2" height="98" rx="1" fill="#A855F7"/>
+
+      <!-- Shuri / Wakanda Geometric Chevron & Ring Emblem (26x26, Top-Right) -->
+      <g transform="translate(376 12)" fill="none" stroke="#A855F7" stroke-linecap="square" stroke-linejoin="miter">
+        <circle cx="13" cy="13" r="10.5" fill="#A855F7" fill-opacity="0.06" stroke-width="1.2"/>
+        <line x1="4" y1="13" x2="6.2" y2="13" stroke-width="1.1"/>
+        <line x1="19.8" y1="13" x2="22" y2="13" stroke-width="1.1"/>
+        <polyline points="7.5,8.2 13,13 18.5,8.2" stroke-width="1.4"/>
+        <polyline points="8.5,13.2 13,17.4 17.5,13.2" stroke-width="1.4"/>
+        <polygon points="13,19 14.5,20.5 13,22 11.5,20.5" fill="#A855F7" stroke="none"/>
+      </g>
+
+      <!-- Card Copy -->
+      <text x="18" y="22" font-size="9.5" font-weight="600" fill="#94A3B8" letter-spacing="0.9">[SHURI_LAB]</text>
+      <text x="18" y="43" font-size="14.5" font-weight="700" fill="#E2E8F0" letter-spacing="0.2">Analytics &amp; Prototyping</text>
+      <text x="18" y="61" font-size="10" font-weight="400" fill="#94A3B8">Exploratory data analysis, interactive apps &amp; rapid testing.</text>
+
+      <!-- Metadata Footer + Faint Micro Ruler -->
+      <line x1="18" y1="74" x2="400" y2="74" stroke="#1E3A5F" stroke-width="1" stroke-opacity="0.75"/>
+      <text x="18" y="89.5" font-size="9" font-weight="600" fill="#94A3B8" letter-spacing="0.7">PROTOCOL_04 // <tspan fill="#38BDF8">VERIFIED</tspan></text>
+      <g stroke="#1E3A5F" stroke-width="1">
+        <line x1="344" y1="84" x2="344" y2="90"/>
+        <line x1="352" y1="86" x2="352" y2="90"/>
+        <line x1="360" y1="86" x2="360" y2="90"/>
+        <line x1="368" y1="84" x2="368" y2="90" stroke="#38BDF8" stroke-opacity="0.45"/>
+        <line x1="376" y1="86" x2="376" y2="90"/>
+        <line x1="384" y1="86" x2="384" y2="90"/>
+        <line x1="392" y1="84" x2="392" y2="90"/>
+        <line x1="400" y1="83" x2="400" y2="90" stroke="#38BDF8" stroke-opacity="0.45"/>
+      </g>
+    </g>
+  </g>
+</svg>
